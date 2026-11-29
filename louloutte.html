@@ -6,104 +6,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Live Twitch de Louloutte - Gaming en direct 💜</title>
-    <meta name="description" content="Retrouvez le live Twitch de Louloutte et ses aventures gaming !">
-    <link rel="canonical" href="https://loulouttedoris.github.io/louloutte-site/louloutte.html">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta
+        name="description"
+        content="Regardez le live Twitch de Louloutte en direct : gaming, bonne humeur et moments chill. Retrouvez également ses réseaux sociaux et soutenez la chaîne. 💜"
+    >
+
+    <link
+        rel="canonical"
+        href="https://loulouttedoris.github.io/louloutte-site/louloutte.html"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
     <style>
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            font-family: Arial, Helvetica, sans-serif;
             color: white;
-            text-align: center;
+
             background:
-                linear-gradient(rgba(15, 5, 30, 0.82), rgba(15, 5, 30, 0.92)),
-                url("background.png") center / cover fixed;
+                linear-gradient(
+                    rgba(10, 5, 20, 0.72),
+                    rgba(10, 5, 20, 0.82)
+                ),
+                url("background.png") center center / cover fixed no-repeat;
+
+            animation: pageFade 0.8s ease;
+        }
+
+        @keyframes pageFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         header {
-            padding: 25px 15px 10px;
+            height: 175px;
+            padding: 25px 20px 10px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
         }
 
         .logo {
             width: 180px;
             max-width: 70%;
             height: auto;
+            display: block;
         }
 
         nav {
+            min-height: 62px;
             display: flex;
+            align-items: center;
             justify-content: center;
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 15px;
-            padding: 20px 10px;
+            margin: 0 auto 25px;
+            padding: 0 20px;
         }
 
         nav a {
-            color: white;
             text-decoration: none;
-            font-weight: bold;
+            color: white;
+            background: rgba(80, 35, 120, 0.65);
+            border: 1px solid rgba(200, 130, 255, 0.35);
+            border-radius: 12px;
             padding: 10px 16px;
-            border-radius: 20px;
-            background: rgba(130, 50, 200, 0.35);
-            border: 1px solid #b66cff;
-            transition: 0.3s;
+            font-size: 14px;
+            font-weight: bold;
+
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
         }
 
         nav a:hover {
-            background: #963dce;
-            box-shadow: 0 0 15px #bd72ff;
+            transform: translateY(-2px);
+            background: rgba(130, 60, 190, 0.75);
+            box-shadow: 0 0 12px rgba(180, 90, 255, 0.4);
         }
 
         main {
             width: min(1300px, 96%);
-            margin: 20px auto 40px;
+            margin: 0 auto;
+            text-align: center;
         }
 
         h1 {
-            color: #d9a5ff;
-            text-shadow: 0 0 12px #a94dff;
-            margin-bottom: 35px;
+            margin: 10px 0 35px;
+            font-size: clamp(26px, 5vw, 42px);
+
+            text-shadow:
+                0 0 10px rgba(190, 100, 255, 0.65),
+                0 0 25px rgba(130, 50, 220, 0.35);
         }
 
-        /* Zone générale du lecteur et des quatre GIF */
+        /*
+          GRILLE DU LIVE
+
+          Les GIF sont placés dans les quatre coins.
+          Le lecteur reste au centre.
+          Les espaces empêchent les GIF de toucher le lecteur.
+        */
+
         .live-stage {
             width: 100%;
             display: grid;
 
-            grid-template-columns: 140px minmax(0, 1fr) 140px;
-            grid-template-rows: 140px 500px 140px;
+            grid-template-columns: 110px minmax(0, 1000px) 110px;
+            grid-template-rows: 110px 500px 110px;
 
-            column-gap: 26px;
-            row-gap: 26px;
+            column-gap: 24px;
+            row-gap: 24px;
 
+            justify-content: center;
             align-items: center;
             justify-items: center;
-            margin: 0 auto 35px;
+
+            margin: 0 auto 25px;
         }
 
-        /* Lecteur Twitch */
+        /* LECTEUR TWITCH */
+
         .player {
             grid-column: 2;
             grid-row: 2;
 
             width: 100%;
+            max-width: 1000px;
             height: 500px;
+            margin: 0 auto;
 
             overflow: hidden;
-            border: 3px solid #b45cff;
             border-radius: 18px;
-            box-shadow:
-                0 0 15px #a94dff,
-                0 0 35px rgba(169, 77, 255, 0.5);
 
-            background: #10091a;
+            border: 1px solid rgba(190, 120, 255, 0.3);
+
+            box-shadow:
+                0 0 25px rgba(150, 70, 220, 0.18);
         }
 
         .player iframe {
@@ -113,8 +167,17 @@
             border: 0;
         }
 
-        /* Conteneur complet animé : c'est lui qui suit le ∞ */
+        /*
+          CADRES DES GIF
+
+          Le cadre et son image sont dans le même élément animé.
+          C'est donc bien tout le cadre qui se déplace.
+        */
+
         .gif-zone {
+            grid-row: auto;
+            grid-column: auto;
+
             width: 100px;
             height: 100px;
 
@@ -123,24 +186,41 @@
             justify-content: center;
 
             position: relative;
-            animation: infinityPath 5s ease-in-out infinite;
-            will-change: transform;
+
+            /*
+              Trajectoire en forme de 8 couché.
+              offset-rotate: 0deg garde le cadre droit.
+            */
+            offset-path: path(
+                "M 50 50
+                 C 45 35, 30 35, 30 50
+                 C 30 65, 45 65, 50 50
+                 C 55 35, 70 35, 70 50
+                 C 70 65, 55 65, 50 50"
+            );
+
+            offset-anchor: center;
+            offset-rotate: 0deg;
+            offset-distance: 0%;
+
+            animation: infinityMove 5s linear infinite;
+            will-change: offset-distance;
         }
 
-        /* Cadre décoratif du GIF */
         .corner-gif {
-            width: 90px;
-            height: 90px;
+            width: 86px;
+            height: 86px;
 
             display: flex;
             align-items: center;
             justify-content: center;
 
             padding: 4px;
+
             border: 2px solid #d18aff;
             border-radius: 18px;
 
-            background: rgba(35, 12, 55, 0.65);
+            background: rgba(35, 12, 55, 0.75);
 
             box-shadow:
                 0 0 10px #b45cff,
@@ -148,14 +228,35 @@
         }
 
         .corner-gif img {
+            display: block;
             width: 100%;
             height: 100%;
             object-fit: contain;
             border-radius: 12px;
-            display: block;
         }
 
-        /* Position des quatre GIF autour du lecteur */
+        /*
+          ANIMATION DU 8 COUCHÉ
+
+          La trajectoire passe par les deux boucles :
+          gauche -> centre -> droite -> centre.
+
+          L'animation déplace le conteneur complet,
+          sans faire tourner les cadres.
+        */
+
+        @keyframes infinityMove {
+            from {
+                offset-distance: 0%;
+            }
+
+            to {
+                offset-distance: 100%;
+            }
+        }
+
+        /* POSITIONS DES QUATRE GIF */
+
         .gif-top-left {
             grid-column: 1;
             grid-row: 1;
@@ -188,112 +289,145 @@
             animation-delay: -3.75s;
         }
 
-        /*
-           Trajectoire en 8 couché (∞).
-           Le conteneur entier se déplace.
-           Aucun rotate : les cadres restent droits.
-        */
-        @keyframes infinityPath {
-            0% {
-                transform: translate(0, 0);
-            }
-
-            12.5% {
-                transform: translate(12px, -15px);
-            }
-
-            25% {
-                transform: translate(26px, 0);
-            }
-
-            37.5% {
-                transform: translate(12px, 15px);
-            }
-
-            50% {
-                transform: translate(0, 0);
-            }
-
-            62.5% {
-                transform: translate(-12px, -15px);
-            }
-
-            75% {
-                transform: translate(-26px, 0);
-            }
-
-            87.5% {
-                transform: translate(-12px, 15px);
-            }
-
-            100% {
-                transform: translate(0, 0);
-            }
-        }
+        /* LIEN DE LA TEAM */
 
         .team-link {
-            margin: 30px auto;
-        }
-
-        .team-link a,
-        .support a {
             display: inline-block;
-            color: white;
+            margin-top: 25px;
+            padding: 11px 18px;
+            border-radius: 12px;
             text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 25px;
-            background: #873bc0;
-            border: 1px solid #d18aff;
+            color: white;
+
+            background: rgba(100, 40, 150, 0.7);
+            border: 1px solid rgba(210, 140, 255, 0.4);
             font-weight: bold;
-            transition: 0.3s;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
         }
 
-        .team-link a:hover,
-        .support a:hover {
-            background: #a94dff;
-            box-shadow: 0 0 15px #bd72ff;
+        .team-link:hover {
+            transform: translateY(-2px);
+            background: rgba(140, 60, 200, 0.8);
+            box-shadow: 0 0 18px rgba(190, 100, 255, 0.5);
+        }
+
+        /* RÉSEAUX SOCIAUX */
+
+        .social-section {
+            margin-top: 30px;
+        }
+
+        .social-section h2 {
+            color: #d9a7ff;
+            font-size: 1.4rem;
         }
 
         .socials {
             display: flex;
             justify-content: center;
-            align-items: center;
+            gap: 10px;
             flex-wrap: wrap;
-            gap: 18px;
-            margin: 35px auto;
+            margin-top: 15px;
         }
 
-        .socials a {
-            color: #e6c5ff;
-            font-size: 28px;
-            transition: 0.3s;
-        }
+        .social {
+            width: 44px;
+            height: 44px;
 
-        .socials a:hover {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
             color: white;
-            transform: scale(1.2);
-            text-shadow: 0 0 12px #bd72ff;
+            text-decoration: none;
+            font-size: 20px;
+
+            transition: 0.25s;
         }
 
-        .support {
-            margin: 35px auto;
+        .social:hover {
+            transform: translateY(-3px);
         }
+
+        .twitch {
+            background: #9146ff;
+        }
+
+        .youtube {
+            background: #ff0000;
+        }
+
+        .tiktok {
+            background: #000;
+            border: 1px solid white;
+        }
+
+        .instagram {
+            background:
+                linear-gradient(
+                    45deg,
+                    #f9ce34,
+                    #ee2a7b,
+                    #6228d7
+                );
+        }
+
+        .discord {
+            background: #5865f2;
+        }
+
+        /* SOUTIEN */
+
+        .donation {
+            margin: 30px auto 40px;
+        }
+
+        .donation p {
+            margin-bottom: 12px;
+        }
+
+        .donation-button {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+
+            background: rgba(120, 50, 180, 0.45);
+            border: 1px solid rgba(190, 120, 255, 0.5);
+
+            padding: 10px 20px;
+            border-radius: 22px;
+            transition: 0.25s;
+        }
+
+        .donation-button:hover {
+            background: rgba(150, 70, 220, 0.65);
+            transform: translateY(-2px);
+        }
+
+        /* PIED DE PAGE */
 
         footer {
-            padding: 25px 15px;
-            margin-top: 40px;
-            background: rgba(15, 5, 30, 0.8);
-            border-top: 1px solid rgba(190, 120, 255, 0.4);
-            color: #d9c3ec;
+            margin: 10px auto 25px;
+            padding: 0 20px;
+            text-align: center;
+            color: rgba(220, 200, 240, 0.65);
+            font-size: 0.75rem;
+            line-height: 1.5;
         }
 
-        /* Tablettes */
+        /* TABLETTES */
+
         @media (max-width: 900px) {
             .live-stage {
-                grid-template-columns: 100px minmax(0, 1fr) 100px;
-                grid-template-rows: 110px 420px 110px;
-                column-gap: 20px;
-                row-gap: 22px;
+                grid-template-columns: 85px minmax(0, 1fr) 85px;
+                grid-template-rows: 95px 420px 95px;
+                column-gap: 16px;
+                row-gap: 20px;
             }
 
             .player {
@@ -301,89 +435,85 @@
             }
 
             .gif-zone {
-                width: 82px;
-                height: 82px;
+                width: 80px;
+                height: 80px;
+
+                offset-path: path(
+                    "M 40 40
+                     C 36 28, 24 28, 24 40
+                     C 24 52, 36 52, 40 40
+                     C 44 28, 56 28, 56 40
+                     C 56 52, 44 52, 40 40"
+                );
             }
 
             .corner-gif {
-                width: 76px;
-                height: 76px;
-            }
-
-            @keyframes infinityPath {
-                0% { transform: translate(0, 0); }
-                12.5% { transform: translate(9px, -12px); }
-                25% { transform: translate(19px, 0); }
-                37.5% { transform: translate(9px, 12px); }
-                50% { transform: translate(0, 0); }
-                62.5% { transform: translate(-9px, -12px); }
-                75% { transform: translate(-19px, 0); }
-                87.5% { transform: translate(-9px, 12px); }
-                100% { transform: translate(0, 0); }
+                width: 70px;
+                height: 70px;
             }
         }
 
-        /* Téléphones */
-        @media (max-width: 600px) {
-            main {
-                width: 98%;
-            }
+        /* TÉLÉPHONES */
 
-            h1 {
-                font-size: 25px;
+        @media (max-width: 600px) {
+            header {
+                height: 155px;
+                padding-top: 20px;
             }
 
             nav {
+                min-height: 58px;
+                padding: 0 12px;
                 gap: 8px;
             }
 
             nav a {
-                font-size: 13px;
-                padding: 8px 11px;
+                padding: 9px 14px;
+                font-size: 0.9rem;
             }
 
             .live-stage {
-                grid-template-columns: 55px minmax(0, 1fr) 55px;
-                grid-template-rows: 70px 300px 70px;
-                column-gap: 10px;
-                row-gap: 16px;
+                grid-template-columns: 50px minmax(0, 1fr) 50px;
+                grid-template-rows: 62px 300px 62px;
+                column-gap: 9px;
+                row-gap: 15px;
             }
 
             .player {
                 height: 300px;
-                border-width: 2px;
                 border-radius: 12px;
             }
 
             .gif-zone {
-                width: 48px;
-                height: 48px;
+                width: 46px;
+                height: 46px;
+
+                offset-path: path(
+                    "M 23 23
+                     C 21 17, 14 17, 14 23
+                     C 14 29, 21 29, 23 23
+                     C 25 17, 32 17, 32 23
+                     C 32 29, 25 29, 23 23"
+                );
             }
 
             .corner-gif {
-                width: 44px;
-                height: 44px;
+                width: 42px;
+                height: 42px;
                 padding: 2px;
-                border-radius: 10px;
-                border-width: 1px;
+                border-radius: 9px;
             }
 
             .corner-gif img {
-                border-radius: 7px;
+                border-radius: 6px;
             }
 
-            @keyframes infinityPath {
-                0% { transform: translate(0, 0); }
-                12.5% { transform: translate(4px, -5px); }
-                25% { transform: translate(8px, 0); }
-                37.5% { transform: translate(4px, 5px); }
-                50% { transform: translate(0, 0); }
-                62.5% { transform: translate(-4px, -5px); }
-                75% { transform: translate(-8px, 0); }
-                87.5% { transform: translate(-4px, 5px); }
-                100% { transform: translate(0, 0); }
+            footer {
+                font-size: 0.7rem;
             }
         }
+
+        /* ACCESSIBILITÉ */
 
         @media (prefers-reduced-motion: reduce) {
             .gif-zone {
@@ -396,9 +526,11 @@
 <body>
 
     <header>
-        <a href="index.html">
-            <img src="logo.png" alt="Logo Louloutte" class="logo">
-        </a>
+        <img
+            src="logo.png"
+            alt="Logo Louloutte"
+            class="logo"
+        >
     </header>
 
     <nav>
@@ -409,40 +541,46 @@
     </nav>
 
     <main>
-        <h1>Mon Live Twitch 🎥</h1>
+
+        <h1>
+            Mon Live Twitch 🎥
+        </h1>
 
         <section class="live-stage">
 
-            <!-- GIF en haut à gauche -->
+            <!-- GIF EN HAUT À GAUCHE -->
             <div class="gif-zone gif-top-left">
                 <div class="corner-gif">
                     <img src="loulove.gif" alt="Louloutte fait un cœur">
                 </div>
             </div>
 
-            <!-- GIF en haut à droite -->
+            <!-- GIF EN HAUT À DROITE -->
             <div class="gif-zone gif-top-right">
                 <div class="corner-gif">
                     <img src="loupeur.gif" alt="Louloutte a peur">
                 </div>
             </div>
 
-            <!-- Lecteur Twitch -->
+            <!-- LECTEUR TWITCH -->
             <div class="player">
                 <iframe
                     src="https://player.twitch.tv/?channel=louloutte_doris&parent=loulouttedoris.github.io"
-                    allowfullscreen>
-                </iframe>
+                    height="500"
+                    width="100%"
+                    allowfullscreen
+                    title="Live Twitch de Louloutte"
+                ></iframe>
             </div>
 
-            <!-- GIF en bas à gauche -->
+            <!-- GIF EN BAS À GAUCHE -->
             <div class="gif-zone gif-bottom-left">
                 <div class="corner-gif">
                     <img src="loupleur.gif" alt="Louloutte pleure">
                 </div>
             </div>
 
-            <!-- GIF en bas à droite -->
+            <!-- GIF EN BAS À DROITE -->
             <div class="gif-zone gif-bottom-right">
                 <div class="corner-gif">
                     <img src="lourage.gif" alt="Louloutte en colère">
@@ -451,48 +589,96 @@
 
         </section>
 
-        <div class="team-link">
-            <a href="team.html">
-                <i class="fa-solid fa-users"></i>
-                Découvrir mon équipe Twitch
-            </a>
-        </div>
+        <a
+            class="team-link"
+            href="team.html"
+        >
+            💜 Découvrir les affiliés de la Team Louloutte
+        </a>
 
-        <div class="socials">
-            <a href="https://www.twitch.tv/louloutte_doris" target="_blank" rel="noopener" aria-label="Twitch">
-                <i class="fa-brands fa-twitch"></i>
-            </a>
+        <section class="social-section">
 
-            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
-                <i class="fa-brands fa-youtube"></i>
-            </a>
+            <h2>
+                Retrouvez-moi sur 💜
+            </h2>
 
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-            </a>
+            <div class="socials">
 
-            <a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok">
-                <i class="fa-brands fa-tiktok"></i>
-            </a>
+                <a
+                    href="https://www.twitch.tv/louloutte_doris"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social twitch"
+                    aria-label="Twitch"
+                >
+                    <i class="fa-brands fa-twitch"></i>
+                </a>
 
-            <a href="https://discord.com/" target="_blank" rel="noopener" aria-label="Discord">
-                <i class="fa-brands fa-discord"></i>
-            </a>
-        </div>
+                <a
+                    href="https://www.youtube.com/@louloutte_doris"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social youtube"
+                    aria-label="YouTube"
+                >
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
 
-        <div class="support">
-            <p>Tu souhaites soutenir la chaîne ? 💜</p>
-            <a href="https://streamelements.com/louloutte_doris/tip"
-               target="_blank" rel="noopener">
-                <i class="fa-solid fa-heart"></i>
+                <a
+                    href="https://www.instagram.com/louloutte_doris/reels/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social instagram"
+                    aria-label="Instagram"
+                >
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a
+                    href="https://www.tiktok.com/@louloutte_doris?lang=fr-CA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social tiktok"
+                    aria-label="TikTok"
+                >
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+
+                <a
+                    href="https://discord.gg/qScrgEYXYw"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social discord"
+                    aria-label="Discord"
+                >
+                    <i class="fa-brands fa-discord"></i>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="donation">
+
+            <p>
+                💜 Soutenir la chaîne
+            </p>
+
+            <a
+                href="https://streamelements.com/louloutte_doris/tip"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="donation-button"
+            >
                 Soutenir Louloutte
             </a>
-        </div>
+
+        </section>
 
     </main>
 
     <footer>
-        <p>© Louloutte - Tous droits réservés 💜</p>
+        © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
+        Aucun renseignement personnel n’est volontairement collecté par ce site.
     </footer>
 
 </body>
