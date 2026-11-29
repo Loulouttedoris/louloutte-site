@@ -1,27 +1,26 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<title>Affiliés Twitch - Team Louloutte 💜</title>
+    <title>Affiliés Twitch - Team Louloutte 💜</title>
 
-<meta
-    name="description"
-    content="Découvrez les affiliés Twitch de la Team Louloutte : des créateurs gaming passionnés, leurs chaînes Twitch et leurs univers. 💜"
->
+    <meta
+        name="description"
+        content="Découvrez les affiliés Twitch de la Team Louloutte : des créateurs gaming passionnés, leurs chaînes Twitch et leurs univers. 💜"
+    >
 
-<link
-    rel="canonical"
-    href="https://loulouttedoris.github.io/louloutte-site/team.html"
->
+    <link
+        rel="canonical"
+        href="https://loulouttedoris.github.io/louloutte-site/team.html"
+    >
 
-<link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
 
 <style>
 
@@ -51,13 +50,8 @@
     }
 
     @keyframes pageFade {
-        from {
-            opacity: 0;
-        }
-
-        to {
-            opacity: 1;
-        }
+        from { opacity: 0; }
+        to { opacity: 1; }
     }
 
     header {
@@ -89,17 +83,12 @@
     nav a {
         text-decoration: none;
         color: white;
-
         background: rgba(80, 35, 120, 0.65);
-
         border: 1px solid rgba(200, 130, 255, 0.35);
         border-radius: 12px;
-
         padding: 10px 16px;
-
         font-size: 14px;
         font-weight: bold;
-
         transition:
             transform 0.2s ease,
             background 0.2s ease,
@@ -108,11 +97,8 @@
 
     nav a:hover {
         transform: translateY(-2px);
-
         background: rgba(130, 60, 190, 0.75);
-
-        box-shadow:
-            0 0 12px rgba(180, 90, 255, 0.4);
+        box-shadow: 0 0 12px rgba(180, 90, 255, 0.4);
     }
 
     main {
@@ -123,9 +109,7 @@
 
     h1 {
         margin: 10px 0 12px;
-
         font-size: clamp(26px, 5vw, 42px);
-
         text-shadow:
             0 0 10px rgba(190, 100, 255, 0.65),
             0 0 25px rgba(130, 50, 220, 0.35);
@@ -134,31 +118,21 @@
     .intro {
         max-width: 720px;
         margin: 0 auto 25px;
-
         line-height: 1.6;
         font-size: 16px;
-
         color: rgba(255, 255, 255, 0.9);
     }
 
     .live-link {
         display: inline-block;
-
         margin-bottom: 30px;
-
         padding: 11px 18px;
-
         border-radius: 12px;
-
         text-decoration: none;
         color: white;
-
         background: rgba(100, 40, 150, 0.7);
-
         border: 1px solid rgba(210, 140, 255, 0.4);
-
         font-weight: bold;
-
         transition:
             transform 0.2s ease,
             box-shadow 0.2s ease,
@@ -167,41 +141,27 @@
 
     .live-link:hover {
         transform: translateY(-2px);
-
         background: rgba(140, 60, 200, 0.8);
-
-        box-shadow:
-            0 0 18px rgba(190, 100, 255, 0.5);
+        box-shadow: 0 0 18px rgba(190, 100, 255, 0.5);
     }
 
     .team {
         display: grid;
-
         grid-template-columns: repeat(3, 1fr);
-
         gap: 18px;
-
         padding-bottom: 55px;
     }
 
     .card {
         display: block;
         position: relative;
-
         text-decoration: none;
         color: white;
-
         background: rgba(20, 10, 35, 0.68);
-
         border: 1px solid rgba(190, 120, 255, 0.3);
-
         border-radius: 18px;
-
         padding: 20px 12px;
-
-        box-shadow:
-            0 0 18px rgba(150, 70, 220, 0.12);
-
+        box-shadow: 0 0 18px rgba(150, 70, 220, 0.12);
         transition:
             transform 0.25s ease,
             box-shadow 0.25s ease,
@@ -210,29 +170,28 @@
 
     .card:hover {
         transform: translateY(-5px);
-
         border-color: rgba(210, 140, 255, 0.65);
-
-        box-shadow:
-            0 0 25px rgba(170, 80, 255, 0.3);
+        box-shadow: 0 0 25px rgba(170, 80, 255, 0.3);
     }
 
     .avatar {
         display: block;
-
         width: 130px;
         height: 130px;
-
         margin: 0 auto 15px;
-
         border-radius: 50%;
-
         object-fit: cover;
 
-        border: 3px solid rgba(170, 100, 255, 0.45);
+        /* Fond violet pendant le chargement de la photo */
+        background: radial-gradient(
+            circle,
+            #7135a5 0%,
+            #35134f 75%,
+            #241033 100%
+        );
 
-        box-shadow:
-            0 0 12px rgba(150, 70, 230, 0.25);
+        border: 3px solid rgba(170, 100, 255, 0.45);
+        box-shadow: 0 0 12px rgba(150, 70, 230, 0.25);
 
         transition:
             border-color 0.2s ease,
@@ -241,60 +200,49 @@
     }
 
     @keyframes neonLivePulse {
-
         0% {
             border-color: #5c0000;
-
             box-shadow:
                 0 0 3px rgba(255, 0, 0, 0.15),
                 0 0 7px rgba(255, 0, 0, 0.08),
                 0 0 12px rgba(255, 0, 0, 0.04);
-
             filter: brightness(0.82);
         }
 
         25% {
             border-color: #ff1717;
-
             box-shadow:
                 0 0 8px rgba(255, 0, 0, 0.65),
                 0 0 18px rgba(255, 0, 0, 0.5),
                 0 0 30px rgba(255, 0, 0, 0.3);
-
             filter: brightness(1.05);
         }
 
         50% {
             border-color: #ff5555;
-
             box-shadow:
                 0 0 12px rgba(255, 0, 0, 1),
                 0 0 25px rgba(255, 0, 0, 0.95),
                 0 0 45px rgba(255, 0, 0, 0.7),
                 0 0 70px rgba(255, 0, 0, 0.35);
-
             filter: brightness(1.35);
         }
 
         75% {
             border-color: #ff1717;
-
             box-shadow:
                 0 0 8px rgba(255, 0, 0, 0.65),
                 0 0 18px rgba(255, 0, 0, 0.5),
                 0 0 30px rgba(255, 0, 0, 0.3);
-
             filter: brightness(1.05);
         }
 
         100% {
             border-color: #5c0000;
-
             box-shadow:
                 0 0 3px rgba(255, 0, 0, 0.15),
                 0 0 7px rgba(255, 0, 0, 0.08),
                 0 0 12px rgba(255, 0, 0, 0.04);
-
             filter: brightness(0.82);
         }
     }
@@ -305,20 +253,15 @@
 
     .name {
         margin: 5px 0 8px;
-
         font-size: 18px;
         font-weight: bold;
-
         color: white;
     }
 
     .status {
         margin: 0;
-
         font-size: 14px;
-
         color: rgba(255, 255, 255, 0.55);
-
         transition:
             color 0.2s ease,
             text-shadow 0.2s ease;
@@ -326,9 +269,7 @@
 
     .live .status {
         color: #ff3030;
-
         font-weight: bold;
-
         text-shadow:
             0 0 8px rgba(255, 30, 30, 0.75),
             0 0 16px rgba(255, 0, 0, 0.4);
@@ -336,53 +277,28 @@
 
     .queen-crown {
         position: absolute;
-
         width: 55px;
         height: 42px;
-
         top: 7px;
         right: 22px;
-
         z-index: 5;
-
         overflow: visible;
-
         color: #c77dff;
-
-        filter:
-            drop-shadow(
-                0 0 5px rgba(199, 125, 255, 0.7)
-            );
-
+        filter: drop-shadow(0 0 5px rgba(199, 125, 255, 0.7));
         animation: crownFloat 3s ease-in-out infinite;
     }
 
     @keyframes crownFloat {
-
-        0%,
-        100% {
-            transform:
-                translateY(0)
-                rotate(2deg);
-
-            filter:
-                drop-shadow(
-                    0 0 5px rgba(199, 125, 255, 0.65)
-                );
+        0%, 100% {
+            transform: translateY(0) rotate(2deg);
+            filter: drop-shadow(0 0 5px rgba(199, 125, 255, 0.65));
         }
 
         50% {
-            transform:
-                translateY(-5px)
-                rotate(-2deg);
-
+            transform: translateY(-5px) rotate(-2deg);
             filter:
-                drop-shadow(
-                    0 0 11px rgba(199, 125, 255, 1)
-                )
-                drop-shadow(
-                    0 0 20px rgba(170, 80, 255, 0.45)
-                );
+                drop-shadow(0 0 11px rgba(199, 125, 255, 1))
+                drop-shadow(0 0 20px rgba(170, 80, 255, 0.45));
         }
     }
 
@@ -391,40 +307,19 @@
     }
 
     @keyframes crownLive {
-
-        0%,
-        100% {
-            transform:
-                translateY(0)
-                rotate(2deg)
-                scale(1);
-
+        0%, 100% {
+            transform: translateY(0) rotate(2deg) scale(1);
             color: #b965ff;
-
-            filter:
-                drop-shadow(
-                    0 0 5px rgba(190, 90, 255, 0.65)
-                );
+            filter: drop-shadow(0 0 5px rgba(190, 90, 255, 0.65));
         }
 
         50% {
-            transform:
-                translateY(-6px)
-                rotate(-2deg)
-                scale(1.08);
-
+            transform: translateY(-6px) rotate(-2deg) scale(1.08);
             color: #e0a6ff;
-
             filter:
-                drop-shadow(
-                    0 0 10px rgba(210, 120, 255, 1)
-                )
-                drop-shadow(
-                    0 0 22px rgba(175, 70, 255, 0.85)
-                )
-                drop-shadow(
-                    0 0 35px rgba(150, 50, 255, 0.5)
-                );
+                drop-shadow(0 0 10px rgba(210, 120, 255, 1))
+                drop-shadow(0 0 22px rgba(175, 70, 255, 0.85))
+                drop-shadow(0 0 35px rgba(150, 50, 255, 0.5));
         }
     }
 
@@ -438,15 +333,12 @@
     }
 
     @media (max-width: 800px) {
-
         .team {
             grid-template-columns: repeat(2, 1fr);
         }
-
     }
 
     @media (max-width: 550px) {
-
         nav {
             min-height: 58px;
             padding: 0 12px;
@@ -475,7 +367,6 @@
         .queen-crown {
             width: 50px;
             height: 38px;
-
             top: 6px;
             right: 24%;
         }
@@ -488,45 +379,26 @@
             height: 155px;
             padding-top: 20px;
         }
-
     }
 
 </style>
-```
-
 </head>
 
 <body>
 
-```
 <header>
-
     <img
         src="logo.png"
         alt="Logo Louloutte"
         class="logo"
     >
-
 </header>
 
 <nav>
-
-    <a href="index.html">
-        Accueil
-    </a>
-
-    <a href="team.html">
-        Affiliés Twitch
-    </a>
-
-    <a href="louloutte.html">
-        Mon Live
-    </a>
-
-    <a href="bestof.html">
-        Best Of Louloutte
-    </a>
-
+    <a href="index.html">Accueil</a>
+    <a href="team.html">Affiliés Twitch</a>
+    <a href="louloutte.html">Mon Live</a>
+    <a href="bestof.html">Best Of Louloutte</a>
 </nav>
 
 <main>
@@ -541,225 +413,57 @@
         Cliquez sur un profil pour découvrir sa chaîne Twitch et soutenir son univers.
     </p>
 
-    <a
-        class="live-link"
-        href="louloutte.html"
-    >
+    <a class="live-link" href="louloutte.html">
         🎥 Voir le Live Twitch de Louloutte
     </a>
 
     <section class="team" id="team">
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/louloutte_doris"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="louloutte_doris"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de louloutte_doris"
-            >
-
-            <svg
-                class="queen-crown"
-                viewBox="0 0 100 75"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label="Couronne de Louloutte"
-            >
-
-                <path
-                    d="M10 18
-                       L27 34
-                       L39 11
-                       L50 36
-                       L62 11
-                       L74 34
-                       L90 18
-                       L82 61
-                       L18 61
-                      Z"
-                    stroke="currentColor"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                />
-
-                <path
-                    d="M18 61
-                       C35 67 65 67 82 61"
-                    stroke="currentColor"
-                    stroke-width="5"
-                    stroke-linecap="round"
-                />
-
-                <path
-                    d="M22 52
-                       C38 56 62 56 78 52"
-                    stroke="currentColor"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    opacity="0.75"
-                />
-
+        <a class="card" href="https://www.twitch.tv/louloutte_doris" target="_blank" rel="noopener noreferrer" data-username="louloutte_doris">
+            <img class="avatar" alt="">
+            <svg class="queen-crown" viewBox="0 0 100 75" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Couronne de Louloutte">
+                <path d="M10 18 L27 34 L39 11 L50 36 L62 11 L74 34 L90 18 L82 61 L18 61 Z" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M18 61 C35 67 65 67 82 61" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <path d="M22 52 C38 56 62 56 78 52" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
             </svg>
-
-            <p class="name">
-                louloutte_doris
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+            <p class="name">louloutte_doris</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/adren4line_"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="adren4line_"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de adren4line_"
-            >
-
-            <p class="name">
-                adren4line_
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/adren4line_" target="_blank" rel="noopener noreferrer" data-username="adren4line_">
+            <img class="avatar" alt="">
+            <p class="name">adren4line_</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/steroban_tv"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="steroban_tv"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de steroban_tv"
-            >
-
-            <p class="name">
-                steroban_tv
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/steroban_tv" target="_blank" rel="noopener noreferrer" data-username="steroban_tv">
+            <img class="avatar" alt="">
+            <p class="name">steroban_tv</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/serizawa5714"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="serizawa5714"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de serizawa5714"
-            >
-
-            <p class="name">
-                serizawa5714
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/serizawa5714" target="_blank" rel="noopener noreferrer" data-username="serizawa5714">
+            <img class="avatar" alt="">
+            <p class="name">serizawa5714</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/pikharleyquinn"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="pikharleyquinn"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de pikharleyquinn"
-            >
-
-            <p class="name">
-                pikharleyquinn
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/pikharleyquinn" target="_blank" rel="noopener noreferrer" data-username="pikharleyquinn">
+            <img class="avatar" alt="">
+            <p class="name">pikharleyquinn</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/micky__rcs67"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="micky__rcs67"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de micky__rcs67"
-            >
-
-            <p class="name">
-                micky__rcs67
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/micky__rcs67" target="_blank" rel="noopener noreferrer" data-username="micky__rcs67">
+            <img class="avatar" alt="">
+            <p class="name">micky__rcs67</p>
+            <p class="status">Chargement...</p>
         </a>
 
-        <a
-            class="card"
-            href="https://www.twitch.tv/solvarkgamingqc"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-username="solvarkgamingqc"
-        >
-
-            <img
-                class="avatar"
-                src=""
-                alt="Avatar de solvarkgamingqc"
-            >
-
-            <p class="name">
-                solvarkgamingqc
-            </p>
-
-            <p class="status">
-                Chargement...
-            </p>
-
+        <a class="card" href="https://www.twitch.tv/solvarkgamingqc" target="_blank" rel="noopener noreferrer" data-username="solvarkgamingqc">
+            <img class="avatar" alt="">
+            <p class="name">solvarkgamingqc</p>
+            <p class="status">Chargement...</p>
         </a>
 
     </section>
@@ -793,7 +497,18 @@
             const url = avatarUrl.trim();
 
             if (url.startsWith("http")) {
+
+                avatar.onload = function () {
+                    avatar.classList.add("avatar-loaded");
+                };
+
+                avatar.onerror = function () {
+                    avatar.removeAttribute("src");
+                    avatar.classList.remove("avatar-loaded");
+                };
+
                 avatar.src = url;
+
             }
 
         } catch (error) {
@@ -864,9 +579,7 @@
         members.sort((a, b) => {
 
             if (a.isLive !== b.isLive) {
-
                 return a.isLive ? -1 : 1;
-
             }
 
             return a.name.localeCompare(
@@ -880,9 +593,7 @@
         });
 
         members.forEach(member => {
-
             team.appendChild(member.card);
-
         });
 
     }
@@ -891,7 +602,6 @@
 
 </script>
 
-    
 <!-- MISE À JOUR AUTOMATIQUE DU SITE -->
 <script>
 (async function () {
@@ -914,7 +624,6 @@
                 headers
             });
 
-            // Aucun changement depuis la dernière vérification
             if (response.status === 304) return;
 
             if (!response.ok) return;
@@ -949,11 +658,9 @@
 
     await checkForUpdates();
 
-    // Vérification toutes les 60 secondes
     setInterval(checkForUpdates, 60000);
 })();
 </script>
-
 
 </body>
 </html>
