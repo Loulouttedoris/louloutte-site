@@ -309,6 +309,19 @@
             transform: translateY(0) scale(1);
         }
 
+        .support-dialog-image {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            max-height: 190px;
+            object-fit: cover;
+            object-position: center;
+            margin: 0 auto 18px;
+            border: 1px solid rgba(190, 120, 255, 0.65);
+            border-radius: 14px;
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.35);
+        }
+
         .support-dialog h2 {
             margin: 0 24px 14px;
             color: #d9a7ff;
@@ -475,6 +488,9 @@
              aria-labelledby="supportPopupTitle" aria-describedby="supportPopupText">
         <button class="support-close" id="supportClose" type="button"
                 aria-label="Fermer la fenêtre">&times;</button>
+
+        <img class="support-dialog-image" src="Duo.png"
+             alt="Louloutte et sa mascotte loutre dans un décor gaming violet">
 
         <h2 id="supportPopupTitle">💜 Soutenir Louloutte</h2>
         <p id="supportPopupText">
