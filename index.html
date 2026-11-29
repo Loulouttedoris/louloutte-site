@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -36,7 +37,7 @@
       "name": "Louloutte_doris",
       "alternateName": "Team Louloutte",
       "url": "https://loulouttedoris.github.io/louloutte-site/",
-      "description": "Site officiel francophone de Louloutte : streameuse Twitch, gaming, lives et Team Louloutte.",
+      "description": "Site officiel francophone de Louloutte : streameuse Twitch, gaming, horreur, lives et Team Louloutte.",
       "inLanguage": "fr"
     }
     </script>
@@ -62,7 +63,6 @@
     }
     </script>
 
-    <!-- Styles -->
     <style>
         * { box-sizing: border-box; }
 
@@ -129,6 +129,8 @@
         main {
             width: min(900px, 92%);
             margin: auto;
+            position: relative;
+            z-index: 1;
         }
 
         .intro {
@@ -252,12 +254,138 @@
         }
 
         footer {
+            position: relative;
+            z-index: 1;
             margin: 10px auto 25px;
             padding: 0 20px;
             text-align: center;
             color: rgba(220, 200, 240, 0.65);
             font-size: 0.75rem;
             line-height: 1.5;
+        }
+
+        /* =====================================
+           PELLICULES PHOTOGRAPHIQUES LOULOUTTE
+           ===================================== */
+
+        .page-frame {
+            position: relative;
+            display: flow-root;
+            width: 100%;
+        }
+
+        .film-strip {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 116px;
+            overflow: hidden;
+            z-index: 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(10, 4, 20, 0.96),
+                    rgba(35, 12, 55, 0.92),
+                    rgba(10, 4, 20, 0.96)
+                );
+
+            border: 1px solid rgba(190, 120, 255, 0.65);
+
+            box-shadow:
+                0 0 12px rgba(157, 78, 221, 0.3),
+                inset 0 0 18px rgba(157, 78, 221, 0.18);
+        }
+
+        .film-strip-left {
+            left: max(12px, calc((100% - 900px) / 2 - 132px));
+        }
+
+        .film-strip-right {
+            right: max(12px, calc((100% - 900px) / 2 - 132px));
+        }
+
+        /* Perforations de la pellicule */
+        .film-strip::before,
+        .film-strip::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            z-index: 2;
+            pointer-events: none;
+
+            background-image:
+                radial-gradient(
+                    circle,
+                    rgba(220, 185, 255, 0.75) 0 3px,
+                    rgba(65, 30, 90, 0.9) 3.5px,
+                    transparent 4px
+                );
+
+            background-size: 10px 23px;
+            background-repeat: repeat-y;
+            background-position: center 5px;
+        }
+
+        .film-strip::before { left: 3px; }
+        .film-strip::after { right: 3px; }
+
+        /* Colonne des images */
+        .film-track {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            height: 100%;
+            padding: 12px 0;
+        }
+
+        /* Chaque fenêtre de la pellicule */
+        .film-frame {
+            position: relative;
+            flex: 0 0 92px;
+            width: 88px;
+            height: 92px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(15, 5, 25, 0.95);
+            border: 2px solid rgba(190, 120, 255, 0.7);
+            border-radius: 5px;
+
+            box-shadow:
+                0 0 8px rgba(157, 78, 221, 0.35),
+                inset 0 0 8px rgba(157, 78, 221, 0.2);
+        }
+
+        .film-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 3px;
+        }
+
+        /* Petit reflet violet autour des cases */
+        .film-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(230, 195, 255, 0.22);
+            pointer-events: none;
+        }
+
+        /* Sur les écrans moins larges, on libère l'espace central */
+        @media (max-width: 1199px) {
+            .film-strip {
+                display: none;
+            }
         }
 
         @media (max-width: 600px) {
@@ -267,8 +395,26 @@
             footer { font-size: 0.7rem; }
         }
 
+        /* Respecte les préférences de réduction des animations */
+        @media (prefers-reduced-motion: reduce) {
+            body {
+                animation: none;
+                opacity: 1;
+            }
 
-        /* Fenêtre contextuelle de soutien */
+            nav a,
+            .main-button,
+            .social,
+            .donation-button {
+                transition: none;
+            }
+        }
+
+        /* =====================================
+           FENÊTRE CONTEXTUELLE DE SOUTIEN
+           CONSERVÉE
+           ===================================== */
+
         .support-popup {
             position: fixed;
             inset: 0;
@@ -406,7 +552,6 @@
             .support-dialog h2 { font-size: 1.4rem; }
             .support-dialog p { font-size: 0.96rem; }
         }
-
     </style>
 </head>
 
@@ -423,70 +568,83 @@
     <a href="bestof.html">Best Of Louloutte</a>
 </nav>
 
-<main>
+<!-- Zone qui contient le contenu et les deux pellicules -->
+<div class="page-frame" id="pageFrame">
 
-    <section class="intro">
-        <h1>Louloutte_doris — Streameuse Twitch francophone 💜</h1>
+    <!-- Pellicule de gauche -->
+    <aside class="film-strip film-strip-left" aria-hidden="true">
+        <div class="film-track" id="filmTrackLeft"></div>
+    </aside>
 
-        <p>
-            Un espace dédié aux streamers affiliés Twitch : un lieu où le gaming rencontre la bonne vibe,
-            où l’ambiance reste chill, et où des créateurs passionnés peuvent enfin briller comme ils le méritent.
-        </p>
+    <!-- Pellicule de droite -->
+    <aside class="film-strip film-strip-right" aria-hidden="true">
+        <div class="film-track" id="filmTrackRight"></div>
+    </aside>
 
-        <p>
-            Ici, chaque talent a sa place. Cet espace existe pour leur offrir une vraie visibilité,
-            pour mettre en avant leur travail, leur énergie et leur univers.
-        </p>
+    <main>
 
-        <p>
-            Merci d’être présent — chaque follow, chaque partage, chaque mot d’encouragement fait une différence réelle.
-            Ensemble, on aide ces créateurs à grandir et à se faire découvrir.
-        </p>
+        <section class="intro">
+            <h1>Louloutte_doris — Streameuse Twitch francophone 💜</h1>
 
-        <p class="cta">
-            👉 <a href="team.html">Découvre la Team Louloutte et soutiens les affiliés.</a>
-        </p>
+            <p>
+                Un espace dédié aux streamers affiliés Twitch : un lieu où le gaming rencontre la bonne vibe,
+                où l’ambiance reste chill, et où des créateurs passionnés peuvent enfin briller comme ils le méritent.
+            </p>
 
-        <div class="buttons">
-            <a href="louloutte.html" class="main-button">🎥 Voir mon live</a>
-            <a href="team.html" class="main-button">💜 Voir la Team</a>
-        </div>
-    </section>
+            <p>
+                Ici, chaque talent a sa place. Cet espace existe pour leur offrir une vraie visibilité,
+                pour mettre en avant leur travail, leur énergie et leur univers.
+            </p>
 
-    <section class="social-section">
-        <h2>Retrouvez-moi sur 💜</h2>
+            <p>
+                Merci d’être présent — chaque follow, chaque partage, chaque mot d’encouragement fait une différence réelle.
+                Ensemble, on aide ces créateurs à grandir et à se faire découvrir.
+            </p>
 
-        <div class="socials">
-            <a href="https://www.twitch.tv/louloutte_doris" target="_blank" class="social twitch"><i class="fa-brands fa-twitch"></i></a>
-            <a href="https://www.youtube.com/@louloutte_doris" target="_blank" class="social youtube"><i class="fa-brands fa-youtube"></i></a>
-            <a href="https://www.instagram.com/louloutte_doris/reels/" target="_blank" class="social instagram"><i class="fa-brands fa-instagram"></i></a>
-            <a href="https://www.tiktok.com/@louloutte_doris?lang=fr-CA" target="_blank" class="social tiktok"><i class="fa-brands fa-tiktok"></i></a>
-            <a href="https://discord.gg/qScrgEYXYw" target="_blank" class="social discord"><i class="fa-brands fa-discord"></i></a>
-        </div>
-    </section>
+            <p class="cta">
+                👉 <a href="team.html">Découvre la Team Louloutte et soutiens les affiliés.</a>
+            </p>
 
-    <section class="donation">
-        <p>💜 Soutenir la chaîne</p>
-        <a href="https://streamelements.com/louloutte_doris/tip" target="_blank" class="donation-button">Soutenir Louloutte</a>
-    </section>
+            <div class="buttons">
+                <a href="louloutte.html" class="main-button">🎥 Voir mon live</a>
+                <a href="team.html" class="main-button">💜 Voir la Team</a>
+            </div>
+        </section>
 
-    <section class="about">
-        <h2>À propos de Louloutte_doris</h2>
-        <p>
-            Louloutte_doris est une créatrice de contenu francophone spécialisée dans le gaming,
-            l’horreur et les jeux multijoueurs. Active sur Twitch, YouTube, TikTok et Instagram,
-            elle partage des moments forts, des clips et des lives immersifs avec sa communauté.
-        </p>
-    </section>
+        <section class="social-section">
+            <h2>Retrouvez-moi sur 💜</h2>
 
-</main>
+            <div class="socials">
+                <a href="https://www.twitch.tv/louloutte_doris" target="_blank" class="social twitch"><i class="fa-brands fa-twitch"></i></a>
+                <a href="https://www.youtube.com/@louloutte_doris" target="_blank" class="social youtube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/louloutte_doris/reels/" target="_blank" class="social instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@louloutte_doris?lang=fr-CA" target="_blank" class="social tiktok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://discord.gg/qScrgEYXYw" target="_blank" class="social discord"><i class="fa-brands fa-discord"></i></a>
+            </div>
+        </section>
 
-<footer>
-    © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
-    Aucun renseignement personnel n’est volontairement collecté par ce site.
-</footer>
+        <section class="donation">
+            <p>💜 Soutenir la chaîne</p>
+            <a href="https://streamelements.com/louloutte_doris/tip" target="_blank" class="donation-button">Soutenir Louloutte</a>
+        </section>
 
+        <section class="about">
+            <h2>À propos de Louloutte_doris</h2>
+            <p>
+                Louloutte_doris est une créatrice de contenu francophone spécialisée dans le gaming,
+                l’horreur et les jeux multijoueurs. Active sur Twitch, YouTube, TikTok et Instagram,
+                elle partage des moments forts, des clips et des lives immersifs avec sa communauté.
+            </p>
+        </section>
 
+    </main>
+
+    <footer>
+        © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
+        Aucun renseignement personnel n’est volontairement collecté par ce site.
+    </footer>
+
+</div>
 
 <!-- Fenêtre de soutien affichée à l'arrivée sur le site -->
 <div class="support-popup" id="supportPopup" aria-hidden="true">
@@ -519,6 +677,83 @@
     </section>
 </div>
 
+<!-- Génération des images aléatoires dans les deux pellicules -->
+<script>
+(() => {
+    const pageFrame = document.getElementById('pageFrame');
+    const leftTrack = document.getElementById('filmTrackLeft');
+    const rightTrack = document.getElementById('filmTrackRight');
+
+    const gifs = [
+        { src: 'loulove.gif', alt: 'Expression Loulove de Louloutte' },
+        { src: 'loupeur.gif', alt: 'Expression de peur de Louloutte' },
+        { src: 'loupleur.gif', alt: 'Expression en pleurs de Louloutte' },
+        { src: 'lourage.gif', alt: 'Expression de rage de Louloutte' }
+    ];
+
+    function createRandomSequence(count) {
+        const sequence = [];
+        let previous = null;
+
+        while (sequence.length < count) {
+            const batch = [...gifs];
+
+            // Mélange aléatoire
+            for (let i = batch.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [batch[i], batch[j]] = [batch[j], batch[i]];
+            }
+
+            // Évite si possible deux GIF identiques à la suite
+            if (batch[0].src === previous) {
+                [batch[0], batch[1]] = [batch[1], batch[0]];
+            }
+
+            for (const gif of batch) {
+                if (sequence.length >= count) break;
+                sequence.push(gif);
+                previous = gif.src;
+            }
+        }
+
+        return sequence;
+    }
+
+    function populateTrack(track, sequence) {
+        sequence.forEach((gif) => {
+            const frame = document.createElement('div');
+            frame.className = 'film-frame';
+
+            const img = document.createElement('img');
+            img.src = gif.src;
+            img.alt = gif.alt;
+            img.loading = 'lazy';
+
+            frame.appendChild(img);
+            track.appendChild(frame);
+        });
+    }
+
+    function buildFilms() {
+        if (window.innerWidth <= 1199) return;
+
+        const frameHeight = 102;
+        const count = Math.ceil(pageFrame.scrollHeight / frameHeight) + 2;
+
+        leftTrack.innerHTML = '';
+        rightTrack.innerHTML = '';
+
+        // Chaque côté possède son propre ordre aléatoire
+        populateTrack(leftTrack, createRandomSequence(count));
+        populateTrack(rightTrack, createRandomSequence(count));
+    }
+
+    buildFilms();
+    window.addEventListener('resize', buildFilms);
+})();
+</script>
+
+<!-- Fonctionnement original de la fenêtre de soutien -->
 <script>
 (() => {
     const popup = document.getElementById('supportPopup');
@@ -531,6 +766,7 @@
         popup.classList.remove('is-visible');
         popup.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
+
         try {
             sessionStorage.setItem(storageKey, 'true');
         } catch (error) {
@@ -553,6 +789,7 @@
     });
 
     let alreadySeen = false;
+
     try {
         alreadySeen = sessionStorage.getItem(storageKey) === 'true';
     } catch (error) {
