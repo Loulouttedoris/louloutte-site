@@ -123,29 +123,33 @@
         }
 
         /* =====================================
-           LECTEUR TWITCH ET ESPACE GIF
+           ZONE DU LECTEUR TWITCH
         ===================================== */
 
         .live-stage {
             position: relative;
-            width: 100%;
-            max-width: 1100px;
 
-            margin: 45px auto 65px;
+            width: min(1300px, calc(100vw - 32px));
+            height: 810px;
 
-            padding: 105px 100px;
+            left: 50%;
+            transform: translateX(-50%);
+
+            margin: 45px auto 55px;
 
             isolation: isolate;
         }
 
         .player {
-            position: relative;
+            position: absolute;
             z-index: 2;
 
-            width: 100%;
-            max-width: 1000px;
+            top: 155px;
+            left: 50%;
 
-            margin: 0 auto;
+            transform: translateX(-50%);
+
+            width: min(1000px, calc(100% - 300px));
 
             overflow: hidden;
 
@@ -165,19 +169,59 @@
         }
 
         /* =====================================
-           LES 4 GIF AUX COINS DU LECTEUR
+           ZONES INDIVIDUELLES DES GIF
+        ===================================== */
+
+        .gif-zone {
+            position: absolute;
+            z-index: 3;
+
+            width: 130px;
+            height: 130px;
+
+            pointer-events: none;
+        }
+
+        /* Les quatre coins */
+
+        .gif-zone.top-left {
+            top: 10px;
+            left: 10px;
+        }
+
+        .gif-zone.top-right {
+            top: 10px;
+            right: 10px;
+        }
+
+        .gif-zone.bottom-left {
+            bottom: 10px;
+            left: 10px;
+        }
+
+        .gif-zone.bottom-right {
+            bottom: 10px;
+            right: 10px;
+        }
+
+        /* =====================================
+           CADRES NÉON
         ===================================== */
 
         .corner-gif {
             position: absolute;
-            z-index: 3;
 
-            width: 105px;
-            height: 105px;
+            top: 50%;
+            left: 50%;
+
+            width: 86px;
+            height: 86px;
 
             display: flex;
             align-items: center;
             justify-content: center;
+
+            overflow: hidden;
 
             border: 2px solid rgba(220, 170, 255, 0.95);
             border-radius: 17px;
@@ -190,9 +234,7 @@
                 0 0 30px rgba(130, 40, 220, 0.5),
                 inset 0 0 12px rgba(190, 100, 255, 0.25);
 
-            overflow: hidden;
-
-            pointer-events: none;
+            animation: infinityPath 6s ease-in-out infinite;
         }
 
         .corner-gif img {
@@ -202,76 +244,68 @@
             object-fit: contain;
         }
 
-        /* POSITIONS DES 4 GIF */
+        /* =====================================
+           DÉCALAGE DES 4 ANIMATIONS
+        ===================================== */
 
-        .gif-top-left {
-            top: 0;
-            left: 0;
-            animation: infinityFloat 7s ease-in-out infinite;
+        .top-left .corner-gif {
+            animation-delay: 0s;
         }
 
-        .gif-top-right {
-            top: 0;
-            right: 0;
-            animation: infinityFloat 7s ease-in-out infinite;
-            animation-delay: -1.75s;
+        .top-right .corner-gif {
+            animation-delay: -1.5s;
         }
 
-        .gif-bottom-left {
-            bottom: 0;
-            left: 0;
-            animation: infinityFloat 7s ease-in-out infinite;
-            animation-delay: -3.5s;
+        .bottom-left .corner-gif {
+            animation-delay: -3s;
         }
 
-        .gif-bottom-right {
-            bottom: 0;
-            right: 0;
-            animation: infinityFloat 7s ease-in-out infinite;
-            animation-delay: -5.25s;
+        .bottom-right .corner-gif {
+            animation-delay: -4.5s;
         }
 
         /* =====================================
-           MOUVEMENT EN FORME DE 8 COUCHÉ
-           SANS FAIRE TOURNER LES GIF
+           TRAJECTOIRE EN 8 COUCHÉ (∞)
+           CHAQUE GIF RESTE DANS SON COIN
+           AUCUNE ROTATION
         ===================================== */
 
-        @keyframes infinityFloat {
+        @keyframes infinityPath {
 
             0% {
-                transform: translate(0, 0);
+                transform: translate(-50%, -50%);
             }
 
             12.5% {
-                transform: translate(12px, -9px);
+                transform: translate(calc(-50% + 13px), calc(-50% - 10px));
             }
 
             25% {
-                transform: translate(0, -17px);
+                transform: translate(calc(-50% + 25px), -50%);
             }
 
             37.5% {
-                transform: translate(-12px, -9px);
+                transform: translate(calc(-50% + 13px), calc(-50% + 10px));
             }
 
             50% {
-                transform: translate(0, 0);
+                transform: translate(-50%, -50%);
             }
 
             62.5% {
-                transform: translate(12px, 9px);
+                transform: translate(calc(-50% - 13px), calc(-50% - 10px));
             }
 
             75% {
-                transform: translate(0, 17px);
+                transform: translate(calc(-50% - 25px), -50%);
             }
 
             87.5% {
-                transform: translate(-12px, 9px);
+                transform: translate(calc(-50% - 13px), calc(-50% + 10px));
             }
 
             100% {
-                transform: translate(0, 0);
+                transform: translate(-50%, -50%);
             }
         }
 
@@ -415,16 +449,66 @@
         @media (max-width: 900px) {
 
             .live-stage {
-                padding: 85px 75px;
+                height: 700px;
             }
 
-            .corner-gif {
-                width: 82px;
-                height: 82px;
+            .player {
+                top: 140px;
+                width: calc(100% - 220px);
             }
 
             .player iframe {
                 height: 420px;
+            }
+
+            .gif-zone {
+                width: 110px;
+                height: 110px;
+            }
+
+            .corner-gif {
+                width: 70px;
+                height: 70px;
+                border-radius: 13px;
+            }
+
+            @keyframes infinityPath {
+
+                0% {
+                    transform: translate(-50%, -50%);
+                }
+
+                12.5% {
+                    transform: translate(calc(-50% + 9px), calc(-50% - 7px));
+                }
+
+                25% {
+                    transform: translate(calc(-50% + 17px), -50%);
+                }
+
+                37.5% {
+                    transform: translate(calc(-50% + 9px), calc(-50% + 7px));
+                }
+
+                50% {
+                    transform: translate(-50%, -50%);
+                }
+
+                62.5% {
+                    transform: translate(calc(-50% - 9px), calc(-50% - 7px));
+                }
+
+                75% {
+                    transform: translate(calc(-50% - 17px), -50%);
+                }
+
+                87.5% {
+                    transform: translate(calc(-50% - 9px), calc(-50% + 7px));
+                }
+
+                100% {
+                    transform: translate(-50%, -50%);
+                }
             }
         }
 
@@ -451,18 +535,49 @@
             }
 
             .live-stage {
-                padding: 65px 43px;
+                width: calc(100vw - 24px);
+                height: 540px;
                 margin: 30px auto 45px;
+            }
+
+            .player {
+                top: 120px;
+                width: calc(100% - 100px);
             }
 
             .player iframe {
                 height: 300px;
             }
 
+            .gif-zone {
+                width: 50px;
+                height: 90px;
+            }
+
+            .gif-zone.top-left,
+            .gif-zone.top-right {
+                top: 0;
+            }
+
+            .gif-zone.bottom-left,
+            .gif-zone.bottom-right {
+                bottom: 0;
+            }
+
+            .gif-zone.top-left,
+            .gif-zone.bottom-left {
+                left: 0;
+            }
+
+            .gif-zone.top-right,
+            .gif-zone.bottom-right {
+                right: 0;
+            }
+
             .corner-gif {
-                width: 48px;
-                height: 48px;
-                border-radius: 9px;
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
                 border-width: 1px;
 
                 box-shadow:
@@ -470,42 +585,42 @@
                     0 0 12px rgba(170, 70, 255, 0.8);
             }
 
-            @keyframes infinityFloat {
+            @keyframes infinityPath {
 
                 0% {
-                    transform: translate(0, 0);
+                    transform: translate(-50%, -50%);
                 }
 
                 12.5% {
-                    transform: translate(5px, -4px);
+                    transform: translate(calc(-50% + 3px), calc(-50% - 3px));
                 }
 
                 25% {
-                    transform: translate(0, -7px);
+                    transform: translate(calc(-50% + 6px), -50%);
                 }
 
                 37.5% {
-                    transform: translate(-5px, -4px);
+                    transform: translate(calc(-50% + 3px), calc(-50% + 3px));
                 }
 
                 50% {
-                    transform: translate(0, 0);
+                    transform: translate(-50%, -50%);
                 }
 
                 62.5% {
-                    transform: translate(5px, 4px);
+                    transform: translate(calc(-50% - 3px), calc(-50% - 3px));
                 }
 
                 75% {
-                    transform: translate(0, 7px);
+                    transform: translate(calc(-50% - 6px), -50%);
                 }
 
                 87.5% {
-                    transform: translate(-5px, 4px);
+                    transform: translate(calc(-50% - 3px), calc(-50% + 3px));
                 }
 
                 100% {
-                    transform: translate(0, 0);
+                    transform: translate(-50%, -50%);
                 }
             }
 
@@ -523,7 +638,6 @@
             .corner-gif {
                 animation: none;
             }
-
         }
 
     </style>
@@ -534,27 +648,20 @@
     <!-- LOGO -->
 
     <header>
-
         <img
             src="logo.png"
             alt="Logo Louloutte"
             class="logo"
         >
-
     </header>
 
     <!-- NAVIGATION -->
 
     <nav>
-
         <a href="index.html">Accueil</a>
-
         <a href="team.html">Affiliés Twitch</a>
-
         <a href="louloutte.html">Mon Live</a>
-
         <a href="bestof.html">Best Of Louloutte</a>
-
     </nav>
 
     <!-- CONTENU PRINCIPAL -->
@@ -564,59 +671,58 @@
         <h1>Mon Live Twitch 🎥</h1>
 
         <!-- =================================
-             LECTEUR TWITCH ET 4 GIF
+             LECTEUR TWITCH ET GIF
         ================================== -->
 
         <div class="live-stage">
 
             <!-- GIF EN HAUT À GAUCHE -->
 
-            <div class="corner-gif gif-top-left">
-
-                <img
-                    src="loulove.gif"
-                    alt="Loulove"
-                >
-
+            <div class="gif-zone top-left">
+                <div class="corner-gif">
+                    <img
+                        src="loulove.gif"
+                        alt="Loulove"
+                    >
+                </div>
             </div>
 
             <!-- GIF EN HAUT À DROITE -->
 
-            <div class="corner-gif gif-top-right">
-
-                <img
-                    src="loupeur.gif"
-                    alt="Loupeur"
-                >
-
+            <div class="gif-zone top-right">
+                <div class="corner-gif">
+                    <img
+                        src="loupeur.gif"
+                        alt="Loupeur"
+                    >
+                </div>
             </div>
 
             <!-- GIF EN BAS À GAUCHE -->
 
-            <div class="corner-gif gif-bottom-left">
-
-                <img
-                    src="loupleur.gif"
-                    alt="Loupleur"
-                >
-
+            <div class="gif-zone bottom-left">
+                <div class="corner-gif">
+                    <img
+                        src="loupleur.gif"
+                        alt="Loupleur"
+                    >
+                </div>
             </div>
 
             <!-- GIF EN BAS À DROITE -->
 
-            <div class="corner-gif gif-bottom-right">
-
-                <img
-                    src="lourage.gif"
-                    alt="Lourage"
-                >
-
+            <div class="gif-zone bottom-right">
+                <div class="corner-gif">
+                    <img
+                        src="lourage.gif"
+                        alt="Lourage"
+                    >
+                </div>
             </div>
 
             <!-- LECTEUR TWITCH CENTRAL -->
 
             <div class="player">
-
                 <iframe
                     src="https://player.twitch.tv/?channel=louloutte_doris&parent=loulouttedoris.github.io"
                     height="500"
@@ -624,7 +730,6 @@
                     allowfullscreen
                     title="Live Twitch de Louloutte"
                 ></iframe>
-
             </div>
 
         </div>
@@ -722,10 +827,8 @@
     <!-- FOOTER -->
 
     <footer>
-
         © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
         Aucun renseignement personnel n’est volontairement collecté par ce site.
-
     </footer>
 
 </body>
