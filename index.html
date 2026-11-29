@@ -804,5 +804,69 @@
 })();
 </script>
 
+    
+<!-- MISE À JOUR AUTOMATIQUE DU SITE -->
+<script>
+(async function () {
+    const githubApi =
+        "https://api.github.com/repos/loulouttedoris/louloutte-site/commits?per_page=1";
+
+    let lastCommit = null;
+    let etag = null;
+
+    async function checkForUpdates() {
+        try {
+            const headers = {};
+
+            if (etag) {
+                headers["If-None-Match"] = etag;
+            }
+
+            const response = await fetch(githubApi, {
+                cache: "no-store",
+                headers
+            });
+
+            // Aucun changement depuis la dernière vérification
+            if (response.status === 304) return;
+
+            if (!response.ok) return;
+
+            const newEtag = response.headers.get("ETag");
+            const commits = await response.json();
+
+            if (!commits.length) return;
+
+            const currentCommit = commits[0].sha;
+
+            if (lastCommit === null) {
+                lastCommit = currentCommit;
+                etag = newEtag;
+                return;
+            }
+
+            if (currentCommit !== lastCommit) {
+                const url = new URL(window.location.href);
+                url.searchParams.set("_refresh", Date.now());
+
+                window.location.replace(url.toString());
+                return;
+            }
+
+            etag = newEtag;
+
+        } catch (error) {
+            console.log("Vérification des mises à jour impossible.");
+        }
+    }
+
+    await checkForUpdates();
+
+    // Vérification toutes les 60 secondes
+    setInterval(checkForUpdates, 60000);
+})();
+</script>
+
+
 </body>
 </html>
