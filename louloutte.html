@@ -227,13 +227,7 @@
             }
         }
 
-        /*
-           MOUVEMENT EN 8 COUCHÉ
-
-           Plus ample et plus lent :
-           environ 60 pixels horizontalement
-           et 36 pixels verticalement.
-        */
+        /* MOUVEMENT EN 8 COUCHÉ */
 
         @keyframes infinityPath {
             0% {
@@ -786,6 +780,42 @@
         © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
         Aucun renseignement personnel n’est volontairement collecté par ce site.
     </footer>
+
+    <!-- MISE À JOUR AUTOMATIQUE DU SITE -->
+    <script>
+    (async function () {
+        const api = "https://api.github.com/repos/loulouttedoris/louloutte-site/commits?per_page=1";
+        let lastCommit = null;
+
+        async function checkUpdate() {
+            try {
+                const response = await fetch(api, {
+                    cache: "no-store"
+                });
+
+                if (!response.ok) return;
+
+                const commits = await response.json();
+                if (!commits.length) return;
+
+                const latestCommit = commits[0].sha;
+
+                if (lastCommit === null) {
+                    lastCommit = latestCommit;
+                } else if (latestCommit !== lastCommit) {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("_refresh", Date.now());
+                    window.location.replace(url.toString());
+                }
+            } catch (error) {
+                console.log("Vérification de mise à jour indisponible.");
+            }
+        }
+
+        await checkUpdate();
+        setInterval(checkUpdate, 60000);
+    })();
+    </script>
 
 </body>
 </html>
