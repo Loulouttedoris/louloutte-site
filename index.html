@@ -266,6 +266,128 @@
             nav a { padding: 9px 14px; font-size: 0.9rem; }
             footer { font-size: 0.7rem; }
         }
+
+
+        /* Fenêtre contextuelle de soutien */
+        .support-popup {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(8, 2, 18, 0.86);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .support-popup.is-visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .support-dialog {
+            position: relative;
+            width: min(460px, 100%);
+            padding: 34px 26px 28px;
+            color: white;
+            text-align: center;
+            background: linear-gradient(145deg, #21102f, #100719);
+            border: 1px solid rgba(190, 120, 255, 0.75);
+            border-radius: 22px;
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.45),
+                        0 0 45px rgba(157, 78, 221, 0.2);
+            transform: translateY(12px) scale(0.97);
+            transition: transform 0.3s ease;
+        }
+
+        .support-popup.is-visible .support-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .support-dialog h2 {
+            margin: 0 24px 14px;
+            color: #d9a7ff;
+            font-size: 1.65rem;
+        }
+
+        .support-dialog p {
+            margin: 10px 0;
+            font-size: 1rem;
+            line-height: 1.65;
+        }
+
+        .support-dialog .support-thanks {
+            color: #d9a7ff;
+            font-weight: bold;
+        }
+
+        .support-close {
+            position: absolute;
+            top: 10px;
+            right: 13px;
+            width: 36px;
+            height: 36px;
+            color: white;
+            font-size: 27px;
+            line-height: 1;
+            background: transparent;
+            border: 0;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .support-close:hover,
+        .support-close:focus-visible {
+            color: #e6c6ff;
+            background: rgba(157, 78, 221, 0.2);
+        }
+
+        .support-popup-button {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 13px 24px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+            background: linear-gradient(135deg, #7b2cbf, #9d4edd);
+            border: 1px solid rgba(220, 180, 255, 0.45);
+            border-radius: 25px;
+            box-shadow: 0 0 16px rgba(157, 78, 221, 0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .support-popup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 23px rgba(157, 78, 221, 0.65);
+        }
+
+        .support-later {
+            display: block;
+            margin: 16px auto 0;
+            padding: 8px 14px;
+            color: rgba(235, 220, 250, 0.9);
+            font: inherit;
+            font-size: 0.95rem;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+        }
+
+        .support-later:hover {
+            color: #d9a7ff;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .support-dialog { padding: 32px 20px 24px; }
+            .support-dialog h2 { font-size: 1.4rem; }
+        }
+
     </style>
 </head>
 
@@ -344,6 +466,87 @@
     © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
     Aucun renseignement personnel n’est volontairement collecté par ce site.
 </footer>
+
+
+
+<!-- Fenêtre de soutien affichée à l'arrivée sur le site -->
+<div class="support-popup" id="supportPopup" aria-hidden="true">
+    <section class="support-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="supportPopupTitle" aria-describedby="supportPopupText">
+        <button class="support-close" id="supportClose" type="button"
+                aria-label="Fermer la fenêtre">&times;</button>
+
+        <h2 id="supportPopupTitle">💜 Soutenir Louloutte</h2>
+        <p id="supportPopupText">
+            Tu apprécies mon univers et mes lives ? Tes contributions m'aident
+            à améliorer mes diffusions et à faire évoluer la chaîne.
+        </p>
+        <p class="support-thanks">
+            Chaque soutien est apprécié, mais rien n'est obligatoire ! 💜
+        </p>
+
+        <a class="support-popup-button" id="supportDonate"
+           href="https://streamelements.com/louloutte_doris/tip"
+           target="_blank" rel="noopener noreferrer">
+            💜 Soutenir Louloutte
+        </a>
+
+        <button class="support-later" id="supportLater" type="button">
+            Pas maintenant, merci
+        </button>
+    </section>
+</div>
+
+<script>
+(() => {
+    const popup = document.getElementById('supportPopup');
+    const closeButton = document.getElementById('supportClose');
+    const laterButton = document.getElementById('supportLater');
+    const donateButton = document.getElementById('supportDonate');
+    const storageKey = 'louloutteSupportPopupSeen';
+
+    function closePopup() {
+        popup.classList.remove('is-visible');
+        popup.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        try {
+            sessionStorage.setItem(storageKey, 'true');
+        } catch (error) {
+            // La fenêtre pourra réapparaître si le navigateur bloque le stockage.
+        }
+    }
+
+    closeButton.addEventListener('click', closePopup);
+    laterButton.addEventListener('click', closePopup);
+    donateButton.addEventListener('click', closePopup);
+
+    popup.addEventListener('click', (event) => {
+        if (event.target === popup) closePopup();
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && popup.classList.contains('is-visible')) {
+            closePopup();
+        }
+    });
+
+    let alreadySeen = false;
+    try {
+        alreadySeen = sessionStorage.getItem(storageKey) === 'true';
+    } catch (error) {
+        alreadySeen = false;
+    }
+
+    if (!alreadySeen) {
+        window.setTimeout(() => {
+            popup.classList.add('is-visible');
+            popup.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            closeButton.focus();
+        }, 700);
+    }
+})();
+</script>
 
 </body>
 </html>
