@@ -118,11 +118,135 @@
         /* ZONE DU LIVE */
 
         .live-stage {
-            width: min(1220px, calc(100vw - 30px));
-            margin-left: 50%;
-            transform: translateX(-50%);
-            padding: 145px 0;
+            width: min(1000px, calc(100vw - 30px));
+            margin: 35px auto 0;
             position: relative;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        /* PELLICULE CINÉMATOGRAPHIQUE */
+
+        .filmstrip {
+            position: relative;
+            width: 100%;
+            height: 112px;
+
+            overflow: hidden;
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #160b23 0%,
+                    #321449 50%,
+                    #160b23 100%
+                );
+
+            border-top: 2px solid rgba(210, 145, 255, 0.8);
+            border-bottom: 2px solid rgba(210, 145, 255, 0.8);
+
+            box-shadow:
+                0 0 12px rgba(165, 75, 230, 0.35),
+                inset 0 0 15px rgba(0, 0, 0, 0.7);
+        }
+
+        /* PERFORATIONS DE LA PELLICULE */
+
+        .filmstrip::before,
+        .filmstrip::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            z-index: 3;
+            pointer-events: none;
+
+            background:
+                radial-gradient(
+                    ellipse at center,
+                    #08040e 0%,
+                    #08040e 48%,
+                    transparent 55%
+                );
+
+            background-size: 28px 10px;
+            background-repeat: repeat-x;
+        }
+
+        .filmstrip::before {
+            top: 3px;
+        }
+
+        .filmstrip::after {
+            bottom: 3px;
+        }
+
+        /* BANDE QUI DÉFILE */
+
+        .film-track {
+            position: absolute;
+            inset: 0;
+
+            display: flex;
+            width: max-content;
+
+            animation: filmScroll 32s linear infinite;
+            will-change: transform;
+        }
+
+        .film-group {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 12px;
+            padding: 14px 12px;
+        }
+
+        @keyframes filmScroll {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* CADRES DES GIF */
+
+        .film-frame {
+            width: 112px;
+            height: 76px;
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 4px;
+
+            background: rgba(10, 5, 18, 0.95);
+
+            border: 2px solid rgba(210, 155, 255, 0.8);
+            border-radius: 5px;
+
+            box-shadow:
+                0 0 7px rgba(190, 100, 255, 0.55),
+                inset 0 0 8px rgba(150, 65, 210, 0.25);
+        }
+
+        .film-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 2px;
         }
 
         /* LECTEUR TWITCH */
@@ -131,13 +255,12 @@
             position: relative;
             z-index: 1;
 
-            width: min(1000px, calc(100% - 220px));
+            width: 100%;
             height: 500px;
 
-            margin: 0 auto;
             overflow: hidden;
-
             border-radius: 18px;
+
             border: 1px solid rgba(190, 120, 255, 0.3);
 
             box-shadow:
@@ -151,192 +274,10 @@
             border: 0;
         }
 
-        /* POSITIONNEMENT DES GIF */
+        /* PAUSE AU SURVOL */
 
-        .gif-zone {
-            position: absolute;
-            z-index: 2;
-
-            width: 100px;
-            height: 100px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* ANIMATION DU CADRE COMPLET */
-
-        .gif-motion {
-            width: 100px;
-            height: 100px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            animation: infinityPath 7s linear infinite;
-            will-change: transform;
-        }
-
-        /* CADRE VIOLET */
-
-        .corner-gif {
-            width: 90px;
-            height: 90px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 4px;
-
-            border: 2px solid #d18aff;
-            border-radius: 18px;
-
-            background: rgba(35, 12, 55, 0.78);
-
-            box-shadow:
-                0 0 10px #b45cff,
-                0 0 22px rgba(180, 92, 255, 0.45);
-
-            animation: softGlow 3.5s ease-in-out infinite;
-        }
-
-        .corner-gif img {
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        /* PULSATION LUMINEUSE DISCRÈTE */
-
-        @keyframes softGlow {
-            0%, 100% {
-                box-shadow:
-                    0 0 8px rgba(180, 92, 255, 0.45),
-                    0 0 15px rgba(180, 92, 255, 0.25);
-            }
-
-            50% {
-                box-shadow:
-                    0 0 13px rgba(200, 125, 255, 0.8),
-                    0 0 25px rgba(180, 92, 255, 0.55);
-            }
-        }
-
-        /* MOUVEMENT EN 8 COUCHÉ */
-
-        @keyframes infinityPath {
-            0% {
-                transform: translate3d(0, 0, 0);
-            }
-
-            6.25% {
-                transform: translate3d(23px, 25px, 0);
-            }
-
-            12.5% {
-                transform: translate3d(43px, 36px, 0);
-            }
-
-            18.75% {
-                transform: translate3d(55px, 25px, 0);
-            }
-
-            25% {
-                transform: translate3d(60px, 0, 0);
-            }
-
-            31.25% {
-                transform: translate3d(55px, -25px, 0);
-            }
-
-            37.5% {
-                transform: translate3d(43px, -36px, 0);
-            }
-
-            43.75% {
-                transform: translate3d(23px, -25px, 0);
-            }
-
-            50% {
-                transform: translate3d(0, 0, 0);
-            }
-
-            56.25% {
-                transform: translate3d(-23px, 25px, 0);
-            }
-
-            62.5% {
-                transform: translate3d(-43px, 36px, 0);
-            }
-
-            68.75% {
-                transform: translate3d(-55px, 25px, 0);
-            }
-
-            75% {
-                transform: translate3d(-60px, 0, 0);
-            }
-
-            81.25% {
-                transform: translate3d(-55px, -25px, 0);
-            }
-
-            87.5% {
-                transform: translate3d(-43px, -36px, 0);
-            }
-
-            93.75% {
-                transform: translate3d(-23px, -25px, 0);
-            }
-
-            100% {
-                transform: translate3d(0, 0, 0);
-            }
-        }
-
-        /* POSITIONS AUTOUR DU LECTEUR */
-
-        .gif-top-left {
-            top: 0;
-            left: calc(50% - 500px - 155px);
-        }
-
-        .gif-top-right {
-            top: 0;
-            right: calc(50% - 500px - 155px);
-        }
-
-        .gif-bottom-left {
-            bottom: 0;
-            left: calc(50% - 500px - 155px);
-        }
-
-        .gif-bottom-right {
-            bottom: 0;
-            right: calc(50% - 500px - 155px);
-        }
-
-        /* DÉCALAGE DES QUATRE MOUVEMENTS */
-
-        .gif-top-left .gif-motion {
-            animation-delay: 0s;
-        }
-
-        .gif-top-right .gif-motion {
-            animation-delay: -1.75s;
-        }
-
-        .gif-bottom-left .gif-motion {
-            animation-delay: -3.5s;
-        }
-
-        .gif-bottom-right .gif-motion {
-            animation-delay: -5.25s;
+        .filmstrip:hover .film-track {
+            animation-play-state: paused;
         }
 
         /* LIEN DE LA TEAM */
@@ -475,54 +416,25 @@
         @media (max-width: 900px) {
 
             .live-stage {
-                width: calc(100vw - 20px);
-                padding: 115px 0;
+                width: calc(100vw - 30px);
+                gap: 14px;
             }
 
             .player {
-                width: calc(100% - 190px);
                 height: 420px;
             }
 
-            .gif-zone,
-            .gif-motion {
-                width: 80px;
-                height: 80px;
+            .filmstrip {
+                height: 100px;
             }
 
-            .corner-gif {
-                width: 72px;
-                height: 72px;
+            .film-frame {
+                width: 100px;
+                height: 66px;
             }
 
-            .gif-top-left,
-            .gif-bottom-left {
-                left: 0;
-            }
-
-            .gif-top-right,
-            .gif-bottom-right {
-                right: 0;
-            }
-
-            @keyframes infinityPath {
-                0% { transform: translate3d(0, 0, 0); }
-                6.25% { transform: translate3d(9px, 11px, 0); }
-                12.5% { transform: translate3d(16px, 16px, 0); }
-                18.75% { transform: translate3d(21px, 11px, 0); }
-                25% { transform: translate3d(23px, 0, 0); }
-                31.25% { transform: translate3d(21px, -11px, 0); }
-                37.5% { transform: translate3d(16px, -16px, 0); }
-                43.75% { transform: translate3d(9px, -11px, 0); }
-                50% { transform: translate3d(0, 0, 0); }
-                56.25% { transform: translate3d(-9px, 11px, 0); }
-                62.5% { transform: translate3d(-16px, 16px, 0); }
-                68.75% { transform: translate3d(-21px, 11px, 0); }
-                75% { transform: translate3d(-23px, 0, 0); }
-                81.25% { transform: translate3d(-21px, -11px, 0); }
-                87.5% { transform: translate3d(-16px, -16px, 0); }
-                93.75% { transform: translate3d(-9px, -11px, 0); }
-                100% { transform: translate3d(0, 0, 0); }
+            .film-group {
+                gap: 10px;
             }
         }
 
@@ -547,66 +459,69 @@
             }
 
             .live-stage {
-                width: calc(100vw - 12px);
-                padding: 75px 0;
+                width: calc(100vw - 16px);
+                margin-top: 25px;
+                gap: 12px;
             }
 
             .player {
-                width: calc(100% - 110px);
                 height: 300px;
                 border-radius: 12px;
             }
 
-            .gif-zone,
-            .gif-motion {
-                width: 48px;
-                height: 48px;
+            .filmstrip {
+                height: 76px;
+                border-radius: 7px;
             }
 
-            .corner-gif {
-                width: 44px;
-                height: 44px;
-                padding: 2px;
-                border-radius: 9px;
+            .filmstrip::before,
+            .filmstrip::after {
+                height: 7px;
+                background-size: 22px 7px;
+            }
+
+            .filmstrip::before {
+                top: 2px;
+            }
+
+            .filmstrip::after {
+                bottom: 2px;
+            }
+
+            .film-group {
+                gap: 7px;
+                padding: 11px 8px;
+            }
+
+            .film-frame {
+                width: 76px;
+                height: 48px;
+                padding: 3px;
                 border-width: 1px;
             }
 
-            .corner-gif img {
-                border-radius: 6px;
-            }
-
-            .gif-top-left,
-            .gif-bottom-left {
-                left: 0;
-            }
-
-            .gif-top-right,
-            .gif-bottom-right {
-                right: 0;
-            }
-
-            @keyframes infinityPath {
-                0% { transform: translate3d(0, 0, 0); }
-                6.25% { transform: translate3d(2px, 3px, 0); }
-                12.5% { transform: translate3d(4px, 5px, 0); }
-                18.75% { transform: translate3d(5px, 3px, 0); }
-                25% { transform: translate3d(6px, 0, 0); }
-                31.25% { transform: translate3d(5px, -3px, 0); }
-                37.5% { transform: translate3d(4px, -5px, 0); }
-                43.75% { transform: translate3d(2px, -3px, 0); }
-                50% { transform: translate3d(0, 0, 0); }
-                56.25% { transform: translate3d(-2px, 3px, 0); }
-                62.5% { transform: translate3d(-4px, 5px, 0); }
-                68.75% { transform: translate3d(-5px, 3px, 0); }
-                75% { transform: translate3d(-6px, 0, 0); }
-                81.25% { transform: translate3d(-5px, -3px, 0); }
-                87.5% { transform: translate3d(-4px, -5px, 0); }
-                93.75% { transform: translate3d(-2px, -3px, 0); }
-                100% { transform: translate3d(0, 0, 0); }
+            .film-track {
+                animation-duration: 25s;
             }
 
             footer {
                 font-size: 0.7rem;
+            }
+        }
+
+        /* ACCESSIBILITÉ : RÉDUIRE LES ANIMATIONS */
+
+        @media (prefers-reduced-motion: reduce) {
+            .film-track {
+                animation: none;
+            }
+
+            body {
+                animation: none;
+            }
+
+            html {
+                scroll-behavior: auto;
             }
         }
     </style>
@@ -637,25 +552,17 @@
 
         <section class="live-stage">
 
-            <!-- GIF HAUT GAUCHE -->
-            <div class="gif-zone gif-top-left">
-                <div class="gif-motion">
-                    <div class="corner-gif">
-                        <img src="loulove.gif" alt="Louloutte fait un cœur">
-                    </div>
-                </div>
-            </div>
+            <!-- PELLICULE DU HAUT -->
 
-            <!-- GIF HAUT DROIT -->
-            <div class="gif-zone gif-top-right">
-                <div class="gif-motion">
-                    <div class="corner-gif">
-                        <img src="loupeur.gif" alt="Louloutte a peur">
-                    </div>
+            <div class="filmstrip">
+                <div class="film-track" id="filmTop">
+                    <div class="film-group"></div>
+                    <div class="film-group"></div>
                 </div>
             </div>
 
             <!-- LECTEUR TWITCH -->
+
             <div class="player">
 
                 <iframe
@@ -668,21 +575,12 @@
 
             </div>
 
-            <!-- GIF BAS GAUCHE -->
-            <div class="gif-zone gif-bottom-left">
-                <div class="gif-motion">
-                    <div class="corner-gif">
-                        <img src="loupleur.gif" alt="Louloutte pleure">
-                    </div>
-                </div>
-            </div>
+            <!-- PELLICULE DU BAS -->
 
-            <!-- GIF BAS DROIT -->
-            <div class="gif-zone gif-bottom-right">
-                <div class="gif-motion">
-                    <div class="corner-gif">
-                        <img src="lourage.gif" alt="Louloutte en colère">
-                    </div>
+            <div class="filmstrip">
+                <div class="film-track" id="filmBottom">
+                    <div class="film-group"></div>
+                    <div class="film-group"></div>
                 </div>
             </div>
 
@@ -781,14 +679,91 @@
         Aucun renseignement personnel n’est volontairement collecté par ce site.
     </footer>
 
+    <!-- ANIMATION DES PELLICULES ET GIF ALÉATOIRES -->
+
+    <script>
+    (function () {
+
+        const gifs = [
+            {
+                src: "loulove.gif",
+                alt: "Louloutte fait un cœur"
+            },
+            {
+                src: "loupeur.gif",
+                alt: "Louloutte a peur"
+            },
+            {
+                src: "loupleur.gif",
+                alt: "Louloutte pleure"
+            },
+            {
+                src: "lourage.gif",
+                alt: "Louloutte en colère"
+            }
+        ];
+
+        function melanger(tableau) {
+            const copie = [...tableau];
+
+            for (let i = copie.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+
+                [copie[i], copie[j]] = [copie[j], copie[i]];
+            }
+
+            return copie;
+        }
+
+        function creerPellicule(id) {
+
+            const track = document.getElementById(id);
+
+            if (!track) return;
+
+            const groupes = track.querySelectorAll(".film-group");
+
+            // Chaque pellicule possède son propre ordre aléatoire.
+            const selection = [];
+
+            while (selection.length < 12) {
+                selection.push(...melanger(gifs));
+            }
+
+            const html = selection.map(gif => `
+                <div class="film-frame">
+                    <img
+                        src="${gif.src}"
+                        alt="${gif.alt}"
+                    >
+                </div>
+            `).join("");
+
+            // Deux groupes identiques pour un défilement continu.
+            groupes[0].innerHTML = html;
+            groupes[1].innerHTML = html;
+        }
+
+        creerPellicule("filmTop");
+        creerPellicule("filmBottom");
+
+    })();
+    </script>
+
     <!-- MISE À JOUR AUTOMATIQUE DU SITE -->
+
     <script>
     (async function () {
-        const api = "https://api.github.com/repos/loulouttedoris/louloutte-site/commits?per_page=1";
+
+        const api =
+            "https://api.github.com/repos/loulouttedoris/louloutte-site/commits?per_page=1";
+
         let lastCommit = null;
 
         async function checkUpdate() {
+
             try {
+
                 const response = await fetch(api, {
                     cache: "no-store"
                 });
@@ -796,24 +771,37 @@
                 if (!response.ok) return;
 
                 const commits = await response.json();
+
                 if (!commits.length) return;
 
                 const latestCommit = commits[0].sha;
 
                 if (lastCommit === null) {
+
                     lastCommit = latestCommit;
+
                 } else if (latestCommit !== lastCommit) {
+
                     const url = new URL(window.location.href);
+
                     url.searchParams.set("_refresh", Date.now());
+
                     window.location.replace(url.toString());
                 }
+
             } catch (error) {
-                console.log("Vérification de mise à jour indisponible.");
+
+                console.log(
+                    "Vérification de mise à jour indisponible."
+                );
+
             }
         }
 
         await checkUpdate();
+
         setInterval(checkUpdate, 60000);
+
     })();
     </script>
 
