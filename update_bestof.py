@@ -23,7 +23,7 @@ def api_get(endpoint, params):
     return response.json()
 
 
-# 1. Trouver la chaîne
+# 1. Trouver la chaîne YouTube
 channel_data = api_get(
     "channels",
     {
@@ -41,7 +41,7 @@ uploads_playlist = (
 )
 
 
-# 2. Récupérer toutes les vidéos de la chaîne
+# 2. Récupérer toutes les vidéos
 video_ids = []
 next_page_token = None
 
@@ -71,11 +71,10 @@ while True:
 if not video_ids:
     raise RuntimeError("Aucune vidéo trouvée.")
 
-
 print(f"{len(video_ids)} vidéos trouvées.")
 
 
-# 3. Convertir les durées YouTube en secondes
+# 3. Convertir les durées en secondes
 def duration_to_seconds(duration):
     match = re.match(
         r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?",
@@ -92,7 +91,7 @@ def duration_to_seconds(duration):
     return hours * 3600 + minutes * 60 + seconds
 
 
-# 4. Récupérer les statistiques par groupes de 50
+# 4. Récupérer les statistiques
 shorts = []
 
 for start in range(0, len(video_ids), 50):
@@ -113,7 +112,7 @@ for start in range(0, len(video_ids), 50):
             video["contentDetails"].get("duration", "")
         )
 
-        # Conserver les vidéos de 3 minutes maximum
+        # Garder les vidéos de 3 minutes maximum
         if duration > 180 or duration == 0:
             continue
 
@@ -139,11 +138,7 @@ for start in range(0, len(video_ids), 50):
             (datetime.now(timezone.utc) - published_date).days
         )
 
-        score = (
-            views
-            + (likes * 5)
-            + (10000 / age_days)
-        )
+        score = views + (likes * 5) + (10000 / age_days)
 
         shorts.append({
             "id": video["id"],
@@ -163,44 +158,87 @@ top5 = shorts[:5]
 
 if len(top5) < 5:
     raise RuntimeError(
-        f"Seulement {len(top5)} vidéos de 3 minutes "
-        f"ou moins trouvées. Il en faut 5."
+        f"Seulement {len(top5)} Shorts trouvés. "
+        "Il en faut au moins 5."
     )
 
 
-# 6. Lire le fichier HTML
+# 6. Lire bestof.html
 with open("bestof.html", "r", encoding="utf-8") as file:
     html = file.read()
 
 
-# 7. Remplacer les cinq identifiants
-for index, video in enumerate(top5, start=1):
+# 7. Trouver la section Best Of
+section_pattern = re.compile(
+    r'(<section\b[^>]*class=["\'][^"\']*\bbestof\b[^"\']*["\'][^>]*>)'
+    r'(.*?)'
+    r'(</section>)',
+    re.IGNORECASE | re.DOTALL
+)
 
-    marker = f"VIDEO_ID_{index}"
+section_match = section_pattern.search(html)
 
-    if marker not in html:
-        raise RuntimeError(
-            f"Marqueur {marker} introuvable dans bestof.html"
-        )
+if not section_match:
+    raise RuntimeError(
+        "Section class='bestof' introuvable dans bestof.html"
+    )
 
-    html = html.replace(
-        marker,
-        video["id"]
+section = section_match.group(2)
+
+
+# 8. Remplacer les adresses des 5 vidéos
+iframe_pattern = re.compile(
+    r'(<iframe\b[^>]*?\bsrc=["\'])'
+    r'https://www\.youtube\.com/embed/[^"\']+'
+    r'(["\'])',
+    re.IGNORECASE | re.DOTALL
+)
+
+index = 0
+
+def replace_video(match):
+    global index
+
+    if index >= 5:
+        return match.group(0)
+
+    video_id = top5[index]["id"]
+    index += 1
+
+    return (
+        match.group(1)
+        + f"https://www.youtube.com/embed/{video_id}"
+        + match.group(2)
     )
 
 
-# 8. Enregistrer le nouveau Best Of
+new_section = iframe_pattern.sub(replace_video, section)
+
+if index != 5:
+    raise RuntimeError(
+        f"5 vidéos attendues dans bestof.html, "
+        f"mais seulement {index} trouvées."
+    )
+
+
+# 9. Mettre à jour le HTML
+html = (
+    html[:section_match.start(2)]
+    + new_section
+    + html[section_match.end(2):]
+)
+
 with open("bestof.html", "w", encoding="utf-8") as file:
     file.write(html)
 
 
+# 10. Afficher le résultat
 print("\nBEST OF LOULOUTTE ACTUALISÉ !")
 
-for index, video in enumerate(top5, start=1):
-
+for position, video in enumerate(top5, start=1):
     print(
-        f"{index}. https://www.youtube.com/shorts/"
-        f"{video['id']} | "
+        f"{position}. "
+        f"https://www.youtube.com/shorts/{video['id']} | "
         f"{video['views']} vues | "
         f"{video['likes']} J'aime"
     )
