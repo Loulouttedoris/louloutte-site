@@ -297,12 +297,13 @@
                 inset 0 0 18px rgba(157, 78, 221, 0.18);
         }
 
+        /* Positionnement rééquilibré des deux bandes */
         .film-strip-left {
-            left: max(12px, calc((100% - 900px) / 2 - 132px));
+            left: max(25px, calc((100% - 900px) / 2 - 190px));
         }
 
         .film-strip-right {
-            right: max(12px, calc((100% - 900px) / 2 - 132px));
+            right: max(25px, calc((100% - 900px) / 2 - 190px));
         }
 
         /* Perforations de la pellicule */
@@ -332,7 +333,6 @@
         .film-strip::before { left: 3px; }
         .film-strip::after { right: 3px; }
 
-        /* Colonne des images */
         .film-track {
             position: relative;
             display: flex;
@@ -344,7 +344,6 @@
             padding: 12px 0;
         }
 
-        /* Chaque fenêtre de la pellicule */
         .film-frame {
             position: relative;
             flex: 0 0 92px;
@@ -372,7 +371,6 @@
             padding: 3px;
         }
 
-        /* Petit reflet violet autour des cases */
         .film-frame::after {
             content: "";
             position: absolute;
@@ -395,7 +393,6 @@
             footer { font-size: 0.7rem; }
         }
 
-        /* Respecte les préférences de réduction des animations */
         @media (prefers-reduced-motion: reduce) {
             body {
                 animation: none;
@@ -412,7 +409,6 @@
 
         /* =====================================
            FENÊTRE CONTEXTUELLE DE SOUTIEN
-           CONSERVÉE
            ===================================== */
 
         .support-popup {
@@ -568,15 +564,14 @@
     <a href="bestof.html">Best Of Louloutte</a>
 </nav>
 
-<!-- Zone qui contient le contenu et les deux pellicules -->
 <div class="page-frame" id="pageFrame">
 
-    <!-- Pellicule de gauche -->
+    <!-- Pellicule gauche -->
     <aside class="film-strip film-strip-left" aria-hidden="true">
         <div class="film-track" id="filmTrackLeft"></div>
     </aside>
 
-    <!-- Pellicule de droite -->
+    <!-- Pellicule droite -->
     <aside class="film-strip film-strip-right" aria-hidden="true">
         <div class="film-track" id="filmTrackRight"></div>
     </aside>
@@ -646,10 +641,11 @@
 
 </div>
 
-<!-- Fenêtre de soutien affichée à l'arrivée sur le site -->
+<!-- Fenêtre de soutien conservée -->
 <div class="support-popup" id="supportPopup" aria-hidden="true">
     <section class="support-dialog" role="dialog" aria-modal="true"
              aria-labelledby="supportPopupTitle" aria-describedby="supportPopupText">
+
         <button class="support-close" id="supportClose" type="button"
                 aria-label="Fermer la fenêtre">&times;</button>
 
@@ -657,10 +653,12 @@
              alt="Louloutte et sa mascotte loutre dans un décor gaming violet">
 
         <h2 id="supportPopupTitle">💜 Soutenir Louloutte</h2>
+
         <p id="supportPopupText">
             Tu apprécies mon univers et mes lives ? Tes contributions m'aident
             à améliorer mes diffusions et à faire évoluer la chaîne.
         </p>
+
         <p class="support-thanks">
             Chaque soutien compte, mais rien n'est obligatoire ! 💜
         </p>
@@ -674,10 +672,11 @@
         <button class="support-later" id="supportLater" type="button">
             Pas maintenant, merci
         </button>
+
     </section>
 </div>
 
-<!-- Génération des images aléatoires dans les deux pellicules -->
+<!-- Génération aléatoire des GIF dans les pellicules -->
 <script>
 (() => {
     const pageFrame = document.getElementById('pageFrame');
@@ -698,13 +697,11 @@
         while (sequence.length < count) {
             const batch = [...gifs];
 
-            // Mélange aléatoire
             for (let i = batch.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
                 [batch[i], batch[j]] = [batch[j], batch[i]];
             }
 
-            // Évite si possible deux GIF identiques à la suite
             if (batch[0].src === previous) {
                 [batch[0], batch[1]] = [batch[1], batch[0]];
             }
@@ -743,12 +740,12 @@
         leftTrack.innerHTML = '';
         rightTrack.innerHTML = '';
 
-        // Chaque côté possède son propre ordre aléatoire
         populateTrack(leftTrack, createRandomSequence(count));
         populateTrack(rightTrack, createRandomSequence(count));
     }
 
     buildFilms();
+
     window.addEventListener('resize', buildFilms);
 })();
 </script>
