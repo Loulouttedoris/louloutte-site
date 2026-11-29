@@ -101,13 +101,13 @@
         }
 
         main {
-            width: min(1300px, 96%);
+            width: min(1100px, 92%);
             margin: 0 auto;
             text-align: center;
         }
 
         h1 {
-            margin: 10px 0 35px;
+            margin: 10px 0 20px;
             font-size: clamp(26px, 5vw, 42px);
 
             text-shadow:
@@ -116,44 +116,35 @@
         }
 
         /*
-          GRILLE DU LIVE
+           ZONE DU LIVE
 
-          Les GIF sont placés dans les quatre coins.
-          Le lecteur reste au centre.
-          Les espaces empêchent les GIF de toucher le lecteur.
+           Le lecteur est centré indépendamment
+           des quatre GIF qui sont positionnés autour.
         */
 
         .live-stage {
-            width: 100%;
-            display: grid;
+            width: min(1220px, calc(100vw - 30px));
+            margin-left: 50%;
+            transform: translateX(-50%);
 
-            grid-template-columns: 110px minmax(0, 1000px) 110px;
-            grid-template-rows: 110px 500px 110px;
+            padding: 145px 0;
 
-            column-gap: 24px;
-            row-gap: 24px;
-
-            justify-content: center;
-            align-items: center;
-            justify-items: center;
-
-            margin: 0 auto 25px;
+            position: relative;
         }
 
         /* LECTEUR TWITCH */
 
         .player {
-            grid-column: 2;
-            grid-row: 2;
+            position: relative;
+            z-index: 1;
 
-            width: 100%;
-            max-width: 1000px;
+            width: min(1000px, calc(100% - 220px));
             height: 500px;
+
             margin: 0 auto;
-
             overflow: hidden;
-            border-radius: 18px;
 
+            border-radius: 18px;
             border: 1px solid rgba(190, 120, 255, 0.3);
 
             box-shadow:
@@ -168,15 +159,15 @@
         }
 
         /*
-          CADRES DES GIF
+           CADRES DES GIF
 
-          Le cadre et son image sont dans le même élément animé.
-          C'est donc bien tout le cadre qui se déplace.
+           Le conteneur entier est animé.
+           L'image et son encadrement se déplacent ensemble.
         */
 
         .gif-zone {
-            grid-row: auto;
-            grid-column: auto;
+            position: absolute;
+            z-index: 2;
 
             width: 100px;
             height: 100px;
@@ -185,31 +176,13 @@
             align-items: center;
             justify-content: center;
 
-            position: relative;
-
-            /*
-              Trajectoire en forme de 8 couché.
-              offset-rotate: 0deg garde le cadre droit.
-            */
-            offset-path: path(
-                "M 50 50
-                 C 45 35, 30 35, 30 50
-                 C 30 65, 45 65, 50 50
-                 C 55 35, 70 35, 70 50
-                 C 70 65, 55 65, 50 50"
-            );
-
-            offset-anchor: center;
-            offset-rotate: 0deg;
-            offset-distance: 0%;
-
-            animation: infinityMove 5s linear infinite;
-            will-change: offset-distance;
+            animation: infinityPath 5s linear infinite;
+            will-change: transform;
         }
 
         .corner-gif {
-            width: 86px;
-            height: 86px;
+            width: 90px;
+            height: 90px;
 
             display: flex;
             align-items: center;
@@ -220,7 +193,7 @@
             border: 2px solid #d18aff;
             border-radius: 18px;
 
-            background: rgba(35, 12, 55, 0.75);
+            background: rgba(35, 12, 55, 0.78);
 
             box-shadow:
                 0 0 10px #b45cff,
@@ -236,56 +209,84 @@
         }
 
         /*
-          ANIMATION DU 8 COUCHÉ
+           TRAJECTOIRE EN 8 COUCHÉ (∞)
 
-          La trajectoire passe par les deux boucles :
-          gauche -> centre -> droite -> centre.
+           Le GIF part du centre,
+           dessine la boucle de droite,
+           revient au centre,
+           puis dessine la boucle de gauche.
 
-          L'animation déplace le conteneur complet,
-          sans faire tourner les cadres.
+           Aucun angle de rotation :
+           les cadres restent droits.
         */
 
-        @keyframes infinityMove {
-            from {
-                offset-distance: 0%;
+        @keyframes infinityPath {
+
+            0% {
+                transform: translate(0, 0);
             }
 
-            to {
-                offset-distance: 100%;
+            12.5% {
+                transform: translate(18px, -16px);
+            }
+
+            25% {
+                transform: translate(34px, 0);
+            }
+
+            37.5% {
+                transform: translate(18px, 16px);
+            }
+
+            50% {
+                transform: translate(0, 0);
+            }
+
+            62.5% {
+                transform: translate(-18px, -16px);
+            }
+
+            75% {
+                transform: translate(-34px, 0);
+            }
+
+            87.5% {
+                transform: translate(-18px, 16px);
+            }
+
+            100% {
+                transform: translate(0, 0);
             }
         }
 
-        /* POSITIONS DES QUATRE GIF */
+        /*
+           POSITIONS AUTOUR DU LECTEUR
+
+           Les quatre positions sont calculées
+           par rapport au lecteur, et non à la page.
+        */
 
         .gif-top-left {
-            grid-column: 1;
-            grid-row: 1;
-            justify-self: end;
-            align-self: end;
+            top: 0;
+            left: calc(50% - 500px - 155px);
             animation-delay: 0s;
         }
 
         .gif-top-right {
-            grid-column: 3;
-            grid-row: 1;
-            justify-self: start;
-            align-self: end;
+            top: 0;
+            right: calc(50% - 500px - 155px);
             animation-delay: -1.25s;
         }
 
         .gif-bottom-left {
-            grid-column: 1;
-            grid-row: 3;
-            justify-self: end;
-            align-self: start;
+            bottom: 0;
+            left: calc(50% - 500px - 155px);
             animation-delay: -2.5s;
         }
 
         .gif-bottom-right {
-            grid-column: 3;
-            grid-row: 3;
-            justify-self: start;
-            align-self: start;
+            bottom: 0;
+            right: calc(50% - 500px - 155px);
             animation-delay: -3.75s;
         }
 
@@ -420,42 +421,61 @@
             line-height: 1.5;
         }
 
-        /* TABLETTES */
+        /*
+           TABLETTES
+        */
 
         @media (max-width: 900px) {
+
             .live-stage {
-                grid-template-columns: 85px minmax(0, 1fr) 85px;
-                grid-template-rows: 95px 420px 95px;
-                column-gap: 16px;
-                row-gap: 20px;
+                width: calc(100vw - 20px);
+                padding: 115px 0;
             }
 
             .player {
+                width: calc(100% - 190px);
                 height: 420px;
             }
 
             .gif-zone {
                 width: 80px;
                 height: 80px;
-
-                offset-path: path(
-                    "M 40 40
-                     C 36 28, 24 28, 24 40
-                     C 24 52, 36 52, 40 40
-                     C 44 28, 56 28, 56 40
-                     C 56 52, 44 52, 40 40"
-                );
             }
 
             .corner-gif {
-                width: 70px;
-                height: 70px;
+                width: 72px;
+                height: 72px;
+            }
+
+            .gif-top-left,
+            .gif-bottom-left {
+                left: 12px;
+            }
+
+            .gif-top-right,
+            .gif-bottom-right {
+                right: 12px;
+            }
+
+            @keyframes infinityPath {
+                0% { transform: translate(0, 0); }
+                12.5% { transform: translate(12px, -11px); }
+                25% { transform: translate(23px, 0); }
+                37.5% { transform: translate(12px, 11px); }
+                50% { transform: translate(0, 0); }
+                62.5% { transform: translate(-12px, -11px); }
+                75% { transform: translate(-23px, 0); }
+                87.5% { transform: translate(-12px, 11px); }
+                100% { transform: translate(0, 0); }
             }
         }
 
-        /* TÉLÉPHONES */
+        /*
+           TÉLÉPHONES
+        */
 
         @media (max-width: 600px) {
+
             header {
                 height: 155px;
                 padding-top: 20px;
@@ -473,47 +493,59 @@
             }
 
             .live-stage {
-                grid-template-columns: 50px minmax(0, 1fr) 50px;
-                grid-template-rows: 62px 300px 62px;
-                column-gap: 9px;
-                row-gap: 15px;
+                width: calc(100vw - 12px);
+                padding: 75px 0;
             }
 
             .player {
+                width: calc(100% - 110px);
                 height: 300px;
                 border-radius: 12px;
             }
 
             .gif-zone {
-                width: 46px;
-                height: 46px;
-
-                offset-path: path(
-                    "M 23 23
-                     C 21 17, 14 17, 14 23
-                     C 14 29, 21 29, 23 23
-                     C 25 17, 32 17, 32 23
-                     C 32 29, 25 29, 23 23"
-                );
+                width: 48px;
+                height: 48px;
             }
 
             .corner-gif {
-                width: 42px;
-                height: 42px;
+                width: 44px;
+                height: 44px;
                 padding: 2px;
                 border-radius: 9px;
+                border-width: 1px;
             }
 
             .corner-gif img {
                 border-radius: 6px;
             }
 
+            .gif-top-left,
+            .gif-bottom-left {
+                left: 0;
+            }
+
+            .gif-top-right,
+            .gif-bottom-right {
+                right: 0;
+            }
+
+            @keyframes infinityPath {
+                0% { transform: translate(0, 0); }
+                12.5% { transform: translate(5px, -5px); }
+                25% { transform: translate(10px, 0); }
+                37.5% { transform: translate(5px, 5px); }
+                50% { transform: translate(0, 0); }
+                62.5% { transform: translate(-5px, -5px); }
+                75% { transform: translate(-10px, 0); }
+                87.5% { transform: translate(-5px, 5px); }
+                100% { transform: translate(0, 0); }
+            }
+
             footer {
                 font-size: 0.7rem;
             }
         }
-
-        /* ACCESSIBILITÉ */
 
         @media (prefers-reduced-motion: reduce) {
             .gif-zone {
@@ -548,14 +580,14 @@
 
         <section class="live-stage">
 
-            <!-- GIF EN HAUT À GAUCHE -->
+            <!-- GIF HAUT GAUCHE -->
             <div class="gif-zone gif-top-left">
                 <div class="corner-gif">
                     <img src="loulove.gif" alt="Louloutte fait un cœur">
                 </div>
             </div>
 
-            <!-- GIF EN HAUT À DROITE -->
+            <!-- GIF HAUT DROIT -->
             <div class="gif-zone gif-top-right">
                 <div class="corner-gif">
                     <img src="loupeur.gif" alt="Louloutte a peur">
@@ -564,6 +596,7 @@
 
             <!-- LECTEUR TWITCH -->
             <div class="player">
+
                 <iframe
                     src="https://player.twitch.tv/?channel=louloutte_doris&parent=loulouttedoris.github.io"
                     height="500"
@@ -571,16 +604,17 @@
                     allowfullscreen
                     title="Live Twitch de Louloutte"
                 ></iframe>
+
             </div>
 
-            <!-- GIF EN BAS À GAUCHE -->
+            <!-- GIF BAS GAUCHE -->
             <div class="gif-zone gif-bottom-left">
                 <div class="corner-gif">
                     <img src="loupleur.gif" alt="Louloutte pleure">
                 </div>
             </div>
 
-            <!-- GIF EN BAS À DROITE -->
+            <!-- GIF BAS DROIT -->
             <div class="gif-zone gif-bottom-right">
                 <div class="corner-gif">
                     <img src="lourage.gif" alt="Louloutte en colère">
@@ -655,6 +689,7 @@
                 </a>
 
             </div>
+
         </section>
 
         <section class="donation">
