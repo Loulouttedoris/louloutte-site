@@ -1,8 +1,8 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Live Twitch de Louloutte - Gaming en direct 💜</title>
@@ -35,7 +35,6 @@
         body {
             margin: 0;
             min-height: 100vh;
-
             font-family: Arial, Helvetica, sans-serif;
             color: white;
 
@@ -50,14 +49,11 @@
         }
 
         @keyframes pageFade {
-            from {
-                opacity: 0;
-            }
-
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
+
+        /* HEADER */
 
         header {
             height: 175px;
@@ -74,6 +70,8 @@
             display: block;
         }
 
+        /* NAVIGATION */
+
         nav {
             min-height: 62px;
             display: flex;
@@ -88,14 +86,10 @@
         nav a {
             text-decoration: none;
             color: white;
-
             background: rgba(80, 35, 120, 0.65);
-
             border: 1px solid rgba(200, 130, 255, 0.35);
             border-radius: 12px;
-
             padding: 10px 16px;
-
             font-size: 14px;
             font-weight: bold;
 
@@ -107,12 +101,11 @@
 
         nav a:hover {
             transform: translateY(-2px);
-
             background: rgba(130, 60, 190, 0.75);
-
-            box-shadow:
-                0 0 12px rgba(180, 90, 255, 0.4);
+            box-shadow: 0 0 12px rgba(180, 90, 255, 0.4);
         }
+
+        /* CONTENU PRINCIPAL */
 
         main {
             width: min(1100px, 92%);
@@ -122,7 +115,6 @@
 
         h1 {
             margin: 10px 0 20px;
-
             font-size: clamp(26px, 5vw, 42px);
 
             text-shadow:
@@ -130,15 +122,24 @@
                 0 0 25px rgba(130, 50, 220, 0.35);
         }
 
+        /* LECTEUR TWITCH */
+
+        .live-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 100px auto 110px;
+            isolation: isolate;
+        }
+
         .player {
+            position: relative;
+            z-index: 2;
             width: 100%;
             max-width: 1000px;
             margin: 0 auto;
-
             overflow: hidden;
-
             border-radius: 18px;
-
             border: 1px solid rgba(190, 120, 255, 0.3);
 
             box-shadow:
@@ -147,29 +148,128 @@
 
         .player iframe {
             display: block;
-
             width: 100%;
             height: 500px;
-
             border: 0;
         }
 
+        /* ORBITE DES 4 GIF */
+
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: calc(100% + 180px);
+            height: calc(100% + 150px);
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            pointer-events: none;
+            animation: orbitRotation 28s linear infinite;
+        }
+
+        /* EMPLACEMENTS ORBITAUX */
+
+        .orbit-slot {
+            position: absolute;
+            width: 118px;
+            height: 118px;
+        }
+
+        .slot-top {
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .slot-right {
+            top: 50%;
+            right: 0;
+            transform: translate(50%, -50%);
+        }
+
+        .slot-bottom {
+            bottom: 0;
+            left: 50%;
+            transform: translate(-50%, 50%);
+        }
+
+        .slot-left {
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -50%);
+        }
+
+        /* CADRES NÉON */
+
+        .orbit-card {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: 2px solid rgba(220, 170, 255, 0.95);
+            border-radius: 17px;
+            background: rgba(30, 10, 50, 0.8);
+
+            box-shadow:
+                0 0 8px #b45cff,
+                0 0 18px rgba(170, 70, 255, 0.85),
+                0 0 35px rgba(130, 40, 220, 0.5),
+                inset 0 0 12px rgba(190, 100, 255, 0.25);
+
+            animation: orbitCounterRotation 28s linear infinite;
+        }
+
+        /* GIF ANIMÉS */
+
+        .orbit-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* ROTATION PRINCIPALE */
+
+        @keyframes orbitRotation {
+            from {
+                transform:
+                    translate(-50%, -50%)
+                    rotate(0deg);
+            }
+
+            to {
+                transform:
+                    translate(-50%, -50%)
+                    rotate(360deg);
+            }
+        }
+
+        /* CONTRE-ROTATION DES CADRES */
+
+        @keyframes orbitCounterRotation {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(-360deg);
+            }
+        }
+
+        /* BOUTON TEAM */
+
         .team-link {
             display: inline-block;
-
             margin-top: 25px;
-
             padding: 11px 18px;
-
             border-radius: 12px;
-
             text-decoration: none;
             color: white;
-
             background: rgba(100, 40, 150, 0.7);
-
             border: 1px solid rgba(210, 140, 255, 0.4);
-
             font-weight: bold;
 
             transition:
@@ -180,12 +280,11 @@
 
         .team-link:hover {
             transform: translateY(-2px);
-
             background: rgba(140, 60, 200, 0.8);
-
-            box-shadow:
-                0 0 18px rgba(190, 100, 255, 0.5);
+            box-shadow: 0 0 18px rgba(190, 100, 255, 0.5);
         }
+
+        /* RÉSEAUX SOCIAUX */
 
         .social-section {
             margin-top: 30px;
@@ -207,18 +306,13 @@
         .social {
             width: 44px;
             height: 44px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             border-radius: 50%;
-
             color: white;
             text-decoration: none;
-
             font-size: 20px;
-
             transition: 0.25s;
         }
 
@@ -253,6 +347,8 @@
             background: #5865f2;
         }
 
+        /* SOUTIEN */
+
         .donation {
             margin: 30px auto 40px;
         }
@@ -263,43 +359,48 @@
 
         .donation-button {
             display: inline-block;
-
             color: white;
             text-decoration: none;
-
             background: rgba(120, 50, 180, 0.45);
-
             border: 1px solid rgba(190, 120, 255, 0.5);
-
             padding: 10px 20px;
-
             border-radius: 22px;
-
             transition: 0.25s;
         }
 
         .donation-button:hover {
             background: rgba(150, 70, 220, 0.65);
-
             transform: translateY(-2px);
         }
 
+        /* FOOTER */
+
         footer {
             margin: 10px auto 25px;
-
             padding: 0 20px;
-
             text-align: center;
-
             color: rgba(220, 200, 240, 0.65);
-
             font-size: 0.75rem;
-
             line-height: 1.5;
         }
 
-        @media (max-width: 600px) {
+        /* TABLETTES */
 
+        @media (max-width: 900px) {
+            .orbit-ring {
+                width: calc(100% + 140px);
+                height: calc(100% + 120px);
+            }
+
+            .orbit-slot {
+                width: 88px;
+                height: 88px;
+            }
+        }
+
+        /* TÉLÉPHONES */
+
+        @media (max-width: 600px) {
             header {
                 height: 155px;
                 padding-top: 20px;
@@ -320,10 +421,41 @@
                 height: 300px;
             }
 
+            .live-stage {
+                margin: 65px auto 75px;
+            }
+
+            .orbit-ring {
+                width: calc(100% + 65px);
+                height: calc(100% + 100px);
+            }
+
+            .orbit-slot {
+                width: 55px;
+                height: 55px;
+            }
+
+            .orbit-card {
+                border-radius: 10px;
+                border-width: 1px;
+
+                box-shadow:
+                    0 0 6px #b45cff,
+                    0 0 12px rgba(170, 70, 255, 0.8);
+            }
+
             footer {
                 font-size: 0.7rem;
             }
+        }
 
+        /* ACCESSIBILITÉ */
+
+        @media (prefers-reduced-motion: reduce) {
+            .orbit-ring,
+            .orbit-card {
+                animation: none;
+            }
         }
 
     </style>
@@ -331,54 +463,100 @@
 
 <body>
 
-    <header>
+    <!-- LOGO -->
 
+    <header>
         <img
             src="logo.png"
             alt="Logo Louloutte"
             class="logo"
         >
-
     </header>
 
+    <!-- NAVIGATION -->
+
     <nav>
-
-        <a href="index.html">
-            Accueil
-        </a>
-
-        <a href="team.html">
-            Affiliés Twitch
-        </a>
-
-        <a href="louloutte.html">
-            Mon Live
-        </a>
-
-        <a href="bestof.html">
-            Best Of Louloutte
-        </a>
-
+        <a href="index.html">Accueil</a>
+        <a href="team.html">Affiliés Twitch</a>
+        <a href="louloutte.html">Mon Live</a>
+        <a href="bestof.html">Best Of Louloutte</a>
     </nav>
+
+    <!-- CONTENU -->
 
     <main>
 
-        <h1>
-            Mon Live Twitch 🎥
-        </h1>
+        <h1>Mon Live Twitch 🎥</h1>
 
-        <div class="player">
+        <!-- LECTEUR TWITCH ET ORBITE GIF -->
 
-            <iframe
-                src="https://player.twitch.tv/?channel=louloutte_doris&parent=loulouttedoris.github.io"
-                height="500"
-                width="100%"
-                allowfullscreen
-                title="Live Twitch de Louloutte"
-            >
-            </iframe>
+        <div class="live-stage">
+
+            <!-- ORBITE -->
+
+            <div class="orbit-ring">
+
+                <!-- GIF 1 : HAUT -->
+
+                <div class="orbit-slot slot-top">
+                    <div class="orbit-card">
+                        <img
+                            src="loulove.gif"
+                            alt="Loulove"
+                        >
+                    </div>
+                </div>
+
+                <!-- GIF 2 : DROITE -->
+
+                <div class="orbit-slot slot-right">
+                    <div class="orbit-card">
+                        <img
+                            src="loupeur.gif"
+                            alt="Loupeur"
+                        >
+                    </div>
+                </div>
+
+                <!-- GIF 3 : BAS -->
+
+                <div class="orbit-slot slot-bottom">
+                    <div class="orbit-card">
+                        <img
+                            src="loupleur.gif"
+                            alt="Loupleur"
+                        >
+                    </div>
+                </div>
+
+                <!-- GIF 4 : GAUCHE -->
+
+                <div class="orbit-slot slot-left">
+                    <div class="orbit-card">
+                        <img
+                            src="lourage.gif"
+                            alt="Lourage"
+                        >
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- LECTEUR TWITCH CENTRAL -->
+
+            <div class="player">
+                <iframe
+                    src="https://player.twitch.tv/?channel=louloutte_doris&parent=loulouttedoris.github.io"
+                    height="500"
+                    width="100%"
+                    allowfullscreen
+                    title="Live Twitch de Louloutte"
+                ></iframe>
+            </div>
 
         </div>
+
+        <!-- TEAM -->
 
         <a
             class="team-link"
@@ -387,11 +565,11 @@
             💜 Découvrir les affiliés de la Team Louloutte
         </a>
 
+        <!-- RÉSEAUX SOCIAUX -->
+
         <section class="social-section">
 
-            <h2>
-                Retrouvez-moi sur 💜
-            </h2>
+            <h2>Retrouvez-moi sur 💜</h2>
 
             <div class="socials">
 
@@ -449,11 +627,11 @@
 
         </section>
 
+        <!-- SOUTIEN -->
+
         <section class="donation">
 
-            <p>
-                💜 Soutenir la chaîne
-            </p>
+            <p>💜 Soutenir la chaîne</p>
 
             <a
                 href="https://streamelements.com/louloutte_doris/tip"
@@ -467,6 +645,8 @@
         </section>
 
     </main>
+
+    <!-- FOOTER -->
 
     <footer>
         © 2026 Louloutte — Site communautaire non officiel de Twitch et YouTube.
